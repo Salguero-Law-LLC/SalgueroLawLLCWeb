@@ -2,7 +2,7 @@
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { values } from "@/config/pages/about";
+import { values } from "@/config/pages/nosotros";
 
 /**
  * "Our values" (Figma "Our values", 1440×687): heading + four cards with an icon tile.
@@ -28,7 +28,7 @@ import { values } from "@/config/pages/about";
           <li class="value-card flex min-h-[200px] flex-col justify-between gap-14 rounded-card border border-ink-2/10 bg-surface p-5 sm:p-7 lg:min-h-[248px]">
             <svg class="value-icon size-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill={item.tile} />
-              <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d={item.icon} stroke="#272856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div>
               <SplitText as="h3" text={item.title} class="text-[22px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2" />
@@ -54,8 +54,8 @@ import { values } from "@/config/pages/about";
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .value-card:hover {
       transform: translateY(-4px);
-      border-color: rgb(12 26 47 / 0.06);
-      box-shadow: 0 24px 48px -20px rgb(12 26 47 / 0.18);
+      border-color: rgb(14 15 32 / 0.06);
+      box-shadow: 0 24px 48px -20px rgb(14 15 32 / 0.18);
     }
     .value-card:hover .value-icon {
       transform: rotate(-6deg) scale(1.06);

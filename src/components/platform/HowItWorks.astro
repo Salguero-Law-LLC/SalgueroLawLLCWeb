@@ -1,6 +1,6 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { howItWorks } from "@/config/pages/platform";
+import { howItWorks } from "@/config/pages/servicios";
 import JobAnswer from "./JobAnswer.astro";
 import JobFollowUp from "./JobFollowUp.astro";
 import JobSchedule from "./JobSchedule.astro";
@@ -18,10 +18,10 @@ import JobVerify from "./JobVerify.astro";
 const h = howItWorks;
 const arts = [JobAnswer, JobSchedule, JobVerify, JobFollowUp];
 const washes = [
-  "-left-[200px] -top-[200px] h-[420px] w-[520px] bg-[rgb(156_225_222/0.95)]",
-  "-left-[220px] top-[220px] h-[560px] w-[560px] bg-[rgb(123_175_249/0.95)]",
-  "left-[250px] top-[420px] h-[300px] w-[520px] bg-[rgb(127_211_203/0.9)]",
-  "left-[528px] -top-[80px] h-[520px] w-[560px] bg-[rgb(224_238_160/0.95)]",
+  "-left-[200px] -top-[200px] h-[420px] w-[520px] bg-[rgb(214_215_234/0.95)]",
+  "-left-[220px] top-[220px] h-[560px] w-[560px] bg-[rgb(229_202_118/0.95)]",
+  "left-[250px] top-[420px] h-[300px] w-[520px] bg-[rgb(229_202_118/0.9)]",
+  "left-[528px] -top-[80px] h-[520px] w-[560px] bg-[rgb(232_212_148/0.95)]",
   "left-[180px] top-[80px] h-[320px] w-[460px] bg-[rgb(255_255_255/0.7)]",
 ];
 ---
@@ -62,7 +62,7 @@ const washes = [
         <div class="hiw-shared-bg hidden" aria-hidden="true">
           <div class="hiw-scale">
             <div class="hiw-canvas">
-              <div class="absolute inset-0 overflow-hidden rounded-card bg-[#ecf7f1]">
+              <div class="absolute inset-0 overflow-hidden rounded-card bg-[#f5f3ee]">
                 {washes.map((w) => <span class:list={["absolute rounded-full blur-[90px]", w]} />)}
               </div>
             </div>
@@ -78,7 +78,7 @@ const washes = [
                   <div class="hiw-art">
                     <div class="hiw-scale">
                       <div class="hiw-canvas">
-                        <div class="hiw-own-bg absolute inset-0 overflow-hidden rounded-card bg-[#ecf7f1]" aria-hidden="true">
+                        <div class="hiw-own-bg absolute inset-0 overflow-hidden rounded-card bg-[#f5f3ee]" aria-hidden="true">
                           {washes.map((w) => (
                             <span class:list={["absolute rounded-full blur-[90px]", w]} />
                           ))}
@@ -89,7 +89,7 @@ const washes = [
                             {job.number} {job.label}
                           </span>
                           <span class="flex h-7 items-center gap-2 rounded-full bg-canvas px-3 text-[13px] leading-4 text-ink">
-                            <span class="hiw-dot size-1.5 rounded-full bg-[#6bb1ff]" />
+                            <span class="hiw-dot size-1.5 rounded-full bg-[#e5ca76]" />
                             {h.status}
                           </span>
                         </div>
@@ -271,7 +271,7 @@ const washes = [
   @media (hover: hover) {
     .hiw-stage :global([data-a="s"]:hover) {
       translate: 0 -3px;
-      filter: drop-shadow(0 10px 14px rgb(12 26 47 / 0.1));
+      filter: drop-shadow(0 10px 14px rgb(14 15 32 / 0.1));
     }
     .hiw-stage :global(.hiw-slot) {
       transition:
@@ -281,8 +281,8 @@ const washes = [
     }
     .hiw-stage :global(.hiw-slot:not(.bg-brand):hover) {
       scale: 1.06;
-      background-color: #dfebfd;
-      color: #2457d6;
+      background-color: #eee6cc;
+      color: #272856;
     }
   }
 

@@ -17,15 +17,31 @@ import HeroFlow from "./HeroFlow.astro";
 
 /** Waveform bars from Figma: [height, colour]. They pulse in CSS (see <style>). */
 const bars: [number, string][] = [
-  [4, "#2c67f6"], [8, "#2c67f6"], [14, "#2c67f6"], [10, "#4884f7"], [20, "#4884f7"], [26, "#4884f7"],
-  [16, "#64a0f8"], [22, "#64a0f8"], [12, "#6dcde3"], [18, "#6dcde3"], [24, "#6dcde3"], [10, "#6eddc5"],
-  [6, "#6eddc5"], [12, "#6eddc5"], [8, "#aadf6f"], [4, "#aadf6f"],
+  [4, "#e5ca76"],
+  [8, "#e5ca76"],
+  [14, "#e5ca76"],
+  [10, "#e5ca76"],
+  [20, "#a9abd6"],
+  [26, "#a9abd6"],
+  [16, "#a9abd6"],
+  [22, "#a9abd6"],
+  [12, "#a9abd6"],
+  [18, "#a9abd6"],
+  [24, "#a9abd6"],
+  [10, "#a9abd6"],
+  [6, "#a9abd6"],
+  [12, "#a9abd6"],
+  [8, "#a9abd6"],
+  [4, "#a9abd6"],
 ];
 ---
 
 <section class="hero-section pb-10 sm:pb-16" aria-labelledby="hero-title">
   <div class="w-full px-3 sm:px-6 lg:px-8">
-    <div class="relative isolate overflow-hidden rounded-card bg-ink-2 px-5 pt-12 pb-8 sm:px-10 sm:pt-14 lg:pb-[max(2rem,calc(72px*var(--flow-s)))] lg:px-16 lg:pt-16" data-hero-card="">
+    <div
+      class="relative isolate overflow-hidden rounded-card bg-ink-2 px-5 pt-12 pb-8 sm:px-10 sm:pt-14 lg:pb-[max(2rem,calc(72px*var(--flow-s)))] lg:px-16 lg:pt-16"
+      data-hero-card=""
+    >
       <Image
         src={getImage(hero.image)}
         alt=""
@@ -36,7 +52,10 @@ const bars: [number, string][] = [
         class="hero-photo absolute inset-0 -z-20 size-full object-cover"
       />
       <!-- The overlay is split into its gradient layers (same stacking order = same picture) so the glows can drift. -->
-      <div class="hero-overlay absolute inset-x-0 -top-[60px] bottom-0 -z-10" aria-hidden="true">
+      <div
+        class="hero-overlay absolute inset-x-0 -top-[60px] bottom-0 -z-10"
+        aria-hidden="true"
+      >
         <span class="hero-layer hero-shade-v"></span>
         <span class="hero-layer hero-glow hero-glow--blue"></span>
         <span class="hero-layer hero-glow hero-glow--violet"></span>
@@ -47,30 +66,43 @@ const bars: [number, string][] = [
 
       <!-- One centred content column (1248px at 1440 = Figma, scaled with the diagram below) for the text and the diagram on wide screens. -->
       <div class="mx-auto lg:max-w-[calc(1248px*var(--flow-s))]">
-      <div class="max-w-[760px]">
-        <h1 id="hero-title" class="hero-h1 text-display font-medium text-white" data-split="chars">
-          {hero.titleStart}{" "}<span class="hero-wave" aria-hidden="true">{bars.map(([h, c], i) => <span style={`--h:${h}px;--c:${c};--i:${i}`} />)}</span>{" "}{hero.titleEnd}{" "}<br class="hidden md:inline" />{hero.titleLine2}
-        </h1>
-        <p class="mt-5 max-w-[663px] text-lead text-white/82" data-split="words">{hero.description}</p>
-        <div class="mt-8 flex flex-wrap gap-3 sm:mt-[35px]">
-          <a
-            href={hero.primary.href}
-            class="hero-btn min-h-[52px] flex-1 rounded-[18px] bg-[#3465e8] px-5 sm:px-6 text-base leading-[21px] shadow-[0_8px_28px_0_rgb(123_175_249/0.45)] hover:scale-[1.02] sm:flex-none"
+        <div class="max-w-[760px]">
+          <h1
+            id="hero-title"
+            class="hero-h1 text-display font-medium text-white"
+            data-split="chars"
           >
-            {hero.primary.label}
-          </a>
-          <a
-            href={hero.secondary.href}
-            {...(isExternal(hero.secondary.href) ? { target: "_blank", rel: "noopener" } : {})}
-            class="hero-btn min-h-[52px] px-5 sm:px-6 leading-6 flex-1 rounded-[18px] border border-white/17 bg-white/8 text-base text-canvas backdrop-blur-none hover:bg-white/14 sm:flex-none"
+            {hero.titleStart}{" "}
+            {hero.titleEnd} <br class="hidden md:inline" />
+            {hero.titleLine2}
+          </h1>
+          <p
+            class="mt-5 max-w-[663px] text-lead text-white/82"
+            data-split="words"
           >
-            <PlayIcon />
-            {hero.secondary.label}
-          </a>
+            {hero.description}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3 sm:mt-[35px]">
+            <a
+              href={hero.primary.href}
+              class="hero-btn hero-btn-gold min-h-[52px] flex-1 rounded-[18px] bg-[#e5ca76] px-5 sm:px-6 text-base leading-[21px] shadow-[0_8px_28px_0_rgb(229_202_118/0.45)] hover:bg-[#d4b45f] hover:scale-[1.02] sm:flex-none"
+            >
+              {hero.primary.label}
+            </a>
+            <a
+              href={hero.secondary.href}
+              {...(isExternal(hero.secondary.href)
+                ? { target: "_blank", rel: "noopener" }
+                : {})}
+              class="hero-btn min-h-[52px] px-5 sm:px-6 leading-6 flex-1 rounded-[18px] border border-white/17 bg-white/8 text-base text-canvas backdrop-blur-none hover:bg-white/14 sm:flex-none"
+            >
+              <PlayIcon />
+              {hero.secondary.label}
+            </a>
+          </div>
         </div>
-      </div>
 
-      <HeroFlow />
+        <HeroFlow />
       </div>
     </div>
   </div>
@@ -129,6 +161,10 @@ const bars: [number, string][] = [
       background-color 0.15s,
       scale 0.15s;
   }
+  /* Gold primary button: navy text keeps contrast on gold. */
+  .hero-btn-gold {
+    color: #272856;
+  }
   .hero-photo {
     /* Figma image adjustments: exposure −0.25, contrast +0.15, saturation −0.6 */
     filter: brightness(0.8) contrast(1.15) saturate(0.4);
@@ -144,19 +180,44 @@ const bars: [number, string][] = [
     inset: -50%;
   }
   .hero-shade-h {
-    background: linear-gradient(90deg, rgb(5 16 30 / 0.55), rgb(5 16 30 / 0.2) 40%, rgb(5 16 30 / 0) 65%);
+    background: linear-gradient(
+      90deg,
+      rgb(9 10 24 / 0.55),
+      rgb(9 10 24 / 0.2) 40%,
+      rgb(9 10 24 / 0) 65%
+    );
   }
   .hero-glow--teal {
-    background: radial-gradient(17.5% 22.5% at 42.5% 75%, rgb(87 191 179 / 0.35), rgb(87 191 179 / 0.1) 55%, rgb(87 191 179 / 0));
+    background: radial-gradient(
+      17.5% 22.5% at 42.5% 75%,
+      rgb(229 202 118 / 0.35),
+      rgb(229 202 118 / 0.12) 55%,
+      rgb(229 202 118 / 0)
+    );
   }
   .hero-glow--violet {
-    background: radial-gradient(20% 25% at 64% 72.5%, rgb(118 93 246 / 0.45), rgb(118 93 246 / 0.15) 50%, rgb(118 93 246 / 0));
+    background: radial-gradient(
+      20% 25% at 64% 72.5%,
+      rgb(229 202 118 / 0.45),
+      rgb(39 40 88 / 0.18) 50%,
+      rgb(39 40 88 / 0)
+    );
   }
   .hero-glow--blue {
-    background: radial-gradient(22.5% 30% at 71% 31%, rgb(44 103 246 / 0.55), rgb(44 103 246 / 0.2) 50%, rgb(44 103 246 / 0));
+    background: radial-gradient(
+      22.5% 30% at 71% 31%,
+      rgb(39 40 86 / 0.55),
+      rgb(229 202 118 / 0.22) 50%,
+      rgb(229 202 118 / 0)
+    );
   }
   .hero-shade-v {
-    background: linear-gradient(180deg, rgb(12 26 47 / 0.55), rgb(12 26 47 / 0.35) 50%, rgb(5 16 30 / 0.6));
+    background: linear-gradient(
+      180deg,
+      rgb(14 15 32 / 0.55),
+      rgb(14 15 32 / 0.35) 50%,
+      rgb(9 10 24 / 0.6)
+    );
   }
   /* Phones: no forced break, balanced lines (3 even lines instead of an orphan). */
   .hero-h1 {
@@ -165,7 +226,12 @@ const bars: [number, string][] = [
   .hero-spot {
     opacity: 0;
     pointer-events: none;
-    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(100 160 248 / 0.2), rgb(110 221 197 / 0.06) 45%, transparent 70%);
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(229 202 118 / 0.2),
+      rgb(229 202 118 / 0.06) 45%,
+      transparent 70%
+    );
     transition: opacity 0.8s ease-out;
   }
 
@@ -209,7 +275,8 @@ const bars: [number, string][] = [
     }
     .hero-glow,
     [data-hero-card] :global([data-hero-flow]) {
-      translate: calc(var(--px, 0) * var(--pd, 0px)) calc(var(--py, 0) * var(--pd, 0px));
+      translate: calc(var(--px, 0) * var(--pd, 0px))
+        calc(var(--py, 0) * var(--pd, 0px));
     }
     .hero-glow {
       --pd: 22px;
@@ -289,11 +356,12 @@ const bars: [number, string][] = [
     flex: none;
     border-radius: 2px;
     background: var(--c);
-    box-shadow: 0 0 12px rgb(100 160 248 / 0.6);
+    box-shadow: 0 0 12px rgb(229 202 118 / 0.6);
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-wave > span {
-      animation: hero-bar calc(0.9s + mod(var(--i) * 0.37s, 0.7s)) ease-in-out calc(var(--i) * -0.23s) infinite alternate;
+      animation: hero-bar calc(0.9s + mod(var(--i) * 0.37s, 0.7s)) ease-in-out
+        calc(var(--i) * -0.23s) infinite alternate;
     }
   }
   @keyframes hero-bar {
@@ -310,18 +378,40 @@ const bars: [number, string][] = [
   import { reduceMotion } from "@/scripts/motion";
 
   // Start the hero text right away (do not wait for the scroll observer).
-  const heroText = document.querySelectorAll<HTMLElement>("#hero-title, #hero-title ~ p[data-split]");
+  const heroText = document.querySelectorAll<HTMLElement>(
+    "#hero-title, #hero-title ~ p[data-split]",
+  );
   let tries = 0;
   const kickText = () => {
-    heroText.forEach((el) => el.hasAttribute("data-split-ready") && el.setAttribute("data-split-play", ""));
-    if (++tries < 60 && [...heroText].some((el) => !el.hasAttribute("data-split-play"))) requestAnimationFrame(kickText);
+    heroText.forEach(
+      (el) =>
+        el.hasAttribute("data-split-ready") &&
+        el.setAttribute("data-split-play", ""),
+    );
+    if (
+      ++tries < 60 &&
+      [...heroText].some((el) => !el.hasAttribute("data-split-play"))
+    )
+      requestAnimationFrame(kickText);
   };
   if (!reduceMotion()) requestAnimationFrame(kickText);
 
   // Desktop only: a soft light follows the pointer and the photo/glows shift a few px (eased in rAF).
   const card = document.querySelector<HTMLElement>("[data-hero-card]");
-  if (card && !reduceMotion() && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, mx = 0, my = 0, smx = 0, smy = 0, raf = 0;
+  if (
+    card &&
+    !reduceMotion() &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    let tx = 0,
+      ty = 0,
+      cx = 0,
+      cy = 0,
+      mx = 0,
+      my = 0,
+      smx = 0,
+      smy = 0,
+      raf = 0;
     const step = () => {
       cx += (tx - cx) * 0.07;
       cy += (ty - cy) * 0.07;
@@ -331,7 +421,11 @@ const bars: [number, string][] = [
       card.style.setProperty("--py", cy.toFixed(4));
       card.style.setProperty("--mx", `${smx.toFixed(1)}px`);
       card.style.setProperty("--my", `${smy.toFixed(1)}px`);
-      const still = Math.abs(tx - cx) < 0.001 && Math.abs(ty - cy) < 0.001 && Math.abs(mx - smx) < 0.5 && Math.abs(my - smy) < 0.5;
+      const still =
+        Math.abs(tx - cx) < 0.001 &&
+        Math.abs(ty - cy) < 0.001 &&
+        Math.abs(mx - smx) < 0.5 &&
+        Math.abs(my - smy) < 0.5;
       raf = still ? 0 : requestAnimationFrame(step);
     };
     const kick = () => {

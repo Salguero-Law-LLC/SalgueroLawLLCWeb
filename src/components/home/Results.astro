@@ -5,7 +5,7 @@ import { results as r } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
 
 /**
- * "Results" band (Figma "Stats — bento", 1440×1070): blue→violet gradient panel with a
+ * "Results" band (Figma "Stats — bento", 1440×1070): navy gradient panel with a
  * testimonial and four numbers. Numbers count up via data-count (src/scripts/motion.ts).
  */
 const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bottom-6"];
@@ -20,9 +20,9 @@ const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bo
       </h2>
     </div>
 
-    <div class="mt-10 border border-[#8884c6] lg:mt-14">
+    <div class="mt-10 border border-[#e5ca76] lg:mt-14">
       <figure class="relative flex flex-col gap-10 px-5 py-8 sm:px-10 sm:py-12 md:flex-row md:items-end md:justify-between md:gap-12 lg:gap-16 lg:pt-14 lg:pr-14 lg:pb-14 lg:pl-16">
-        {corners.map((c) => <span class={`absolute hidden size-2.5 bg-[#7baff9] md:block ${c}`} aria-hidden="true" />)}
+        {corners.map((c) => <span class={`absolute hidden size-2.5 bg-[#e5ca76] md:block ${c}`} aria-hidden="true" />)}
         <div class="max-w-[784px] md:mb-0 lg:pb-0">
           <blockquote class="text-[22px] leading-[1.27] tracking-[-0.025em] text-white sm:text-[28px] lg:text-[36px] lg:leading-[1.18]" data-split="words">
             <p>{r.quote.before}<strong class="font-medium text-sky-soft underline decoration-2 underline-offset-[6px]">{r.quote.highlight}</strong>{r.quote.after}</p>
@@ -45,7 +45,7 @@ const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bo
         {
           r.stats.map((s, i) => (
             <div class:list={["res-stat flex flex-col-reverse items-center justify-center gap-3 px-3 py-8 text-center sm:px-8", i % 2 === 1 && "border-l border-white/30", i > 1 && "border-t border-white/30 md:border-t-0", i === 2 && "md:border-l"]}>
-              <dt class:list={["text-[15px] leading-[22px] whitespace-pre-line", i === 3 ? "text-[#dde8fd]" : "text-[#f1f1f1]"]}>{s.label}</dt>
+              <dt class:list={["text-[15px] leading-[22px] whitespace-pre-line", i === 3 ? "text-[#e6e7f4]" : "text-[#f1f1f1]"]}>{s.label}</dt>
               <dd class="text-[36px] leading-[1.3] font-medium tracking-[-0.03em] text-white lg:text-[44px]" data-count={s.count ? s.value : undefined}>
                 {s.value}
               </dd>
@@ -85,6 +85,6 @@ const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bo
     }
   }
   .results {
-    background: linear-gradient(180deg, #2c4ebd, #414fb9 45%, #5850ae 75%, #7457a3);
+    background: linear-gradient(180deg, #272856, #33336b 45%, #2e2e66 75%, #272856);
   }
 </style>

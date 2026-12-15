@@ -15,38 +15,39 @@
  * semantic Tailwind classes generated from them (bg-brand, text-ink, ...).
  */
 :root {
-  /* Brand */
-  --brand: #2c67f6; /* primary buttons, links, logo */
-  --brand-hover: #1f56dc;
-  --brand-bright: #0069ff; /* header logo mark */
-  --brand-deep: #204fc1; /* footer column titles */
-  --brand-text: #0a4fbf; /* small blue labels on light backgrounds */
+  /* Brand — Salguero Law palette: navy #272856 and gold #e5ca76 */
+  --brand: #e5ca76; /* primary buttons, links, logo */
+  --brand-hover: #d4b45f;
+  --brand-bright: #e5ca76; /* header logo mark */
+  --brand-deep: #272856; /* footer column titles */
+  --brand-text: #272856; /* small labels on light backgrounds */
+  --brand-on-dark: #a9abd6; /* light navy for small text on the dark hero */
 
-  /* Accents (soft pastels used in cards and illustrations) */
-  --sky: #c3dffe;
-  --sky-soft: #cbdefc;
-  --sky-tint: #eef5ff;
-  --sky-mist: #dfebfd;
-  --lime: #aadf6f;
-  --lime-tint: #f3f8e0;
-  --mint: #6eddc5;
-  --mint-tint: #c5eeec;
-  --violet: #a28cf8;
-  --violet-tint: #d1c3fb;
-  --lilac: #d1c3fb;
+  /* Accents (soft pastels used in cards and illustrations — kept as light backgrounds) */
+  --sky: #e5ca76;
+  --sky-soft: #e5ca76;
+  --sky-tint: #faf5e6;
+  --sky-mist: #eee6cc;
+  --lime: #e5ca76;
+  --lime-tint: #fbf6e4;
+  --mint: #a9abd6;
+  --mint-tint: #e6e7f4;
+  --violet: #272856;
+  --violet-tint: #d6d7ea;
+  --lilac: #d6d7ea;
 
   /* Neutrals */
-  --ink: #071a31; /* headings, main text */
-  --ink-2: #0c1a2f; /* dark buttons, nav text */
+  --ink: #272856; /* headings, main text */
+  --ink-2: #272856; /* dark buttons, nav text */
   --body: #3d464e; /* paragraph text */
   --muted: #5f6d77; /* secondary text */
   --subtle: #626d76;
-  --canvas: #fcfbf8; /* page background (warm off-white) */
+  --canvas: #fcfbf8; /* page background (warm off-white) — unchanged */
   --canvas-2: #f5f3ee;
   --surface: #ffffff;
   --line: #e4e6e9;
   --line-2: #e6e6e5;
-  --navy: #05101e; /* dark hero base */
+  --navy: #272856; /* dark hero base */
 }
 
 @theme inline {
@@ -55,6 +56,7 @@
   --color-brand-bright: var(--brand-bright);
   --color-brand-deep: var(--brand-deep);
   --color-brand-text: var(--brand-text);
+  --color-brand-on-dark: var(--brand-on-dark);
   --color-sky: var(--sky);
   --color-sky-soft: var(--sky-soft);
   --color-sky-tint: var(--sky-tint);
@@ -117,11 +119,11 @@
   --radius-chip: 10px;
 
   /* Shadows (Figma effects) */
-  --shadow-card: 0 1px 2px 0 rgb(50 25 4 / 0.05), 0 10px 28px 0 rgb(50 25 4 / 0.07);
-  --shadow-float: 0 1px 2px 0 rgb(50 25 4 / 0.05), 0 12px 32px 0 rgb(50 25 4 / 0.08);
-  --shadow-lift: 0 18px 44px 0 rgb(50 25 4 / 0.12);
+  --shadow-card: 0 1px 2px 0 rgb(39 40 88 / 0.05), 0 10px 28px 0 rgb(39 40 88 / 0.07);
+  --shadow-float: 0 1px 2px 0 rgb(39 40 88 / 0.05), 0 12px 32px 0 rgb(39 40 88 / 0.08);
+  --shadow-lift: 0 18px 44px 0 rgb(39 40 88 / 0.12);
   --shadow-glass: 0 8px 24px 0 rgb(0 0 0 / 0.18);
-  --shadow-brand: 0 8px 28px 0 rgb(123 175 249 / 0.45);
+  --shadow-brand: 0 8px 28px 0 rgb(229 202 118 / 0.45);
 
   /* Layout */
   --container-site: 78rem; /* 1248px content (1440 frame – 96px sides) */
@@ -173,7 +175,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand);
+    outline: 2px solid var(--ink-2);
     outline-offset: 2px;
   }
 

@@ -17,11 +17,19 @@ interface Props {
 /** Small label above section headings: coloured icon tile + mono uppercase text (Figma "Eyebrow"). */
 const { label, icon, tone = "mint", theme = "dark", class: className } = Astro.props;
 const tiles: Record<EyebrowTone, string> = {
-  mint: "#c5eeec",
-  lime: "#daeb8c",
-  sky: "#c3dffe",
-  violet: "#d1c3fb",
-  white: "#ffffff",
+  mint: "#a9abd6",
+  lime: "#e5ca76",
+  sky: "#272856",
+  violet: "#e5ca76",
+  white: "#e5ca76",
+};
+/** Icon stroke per tile so the glyph stays legible on the brand colours. */
+const strokes: Record<EyebrowTone, string> = {
+  mint: "#272856",
+  lime: "#272856",
+  sky: "#e5ca76",
+  violet: "#272856",
+  white: "#272856",
 };
 ---
 
@@ -30,7 +38,7 @@ const tiles: Record<EyebrowTone, string> = {
     icon && (
       <svg class="size-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <rect width="28" height="28" rx="8" fill={tiles[tone]} />
-        <path d={icon} stroke="#0c1a2f" stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={icon} stroke={strokes[tone]} stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     )
   }

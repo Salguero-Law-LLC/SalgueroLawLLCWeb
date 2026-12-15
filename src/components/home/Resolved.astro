@@ -40,11 +40,11 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         <div class={photo} style="left:36px;top:290px;width:156px;height:190px" data-m={m("reader")}>
           <Image src={getImage(r.photos.reader)} alt="" widths={[200, 400]} sizes="156px" class="size-full object-cover" />
         </div>
-        <div class={`${card} w-[230px] bg-[#eff5fe]`} style="left:158.4px;top:250px" data-m={m("callLog")}>
+        <div class={`${card} w-[230px] bg-[#f7f3e8]`} style="left:158.4px;top:250px" data-m={m("callLog")}>
           <div class="flex items-center justify-between gap-4">
             <span class="flex items-center gap-2 text-[13px] leading-[17px] font-medium text-ink">
               <svg class="size-[22px]" viewBox="0 0 22 22" fill="none">
-                <rect width="22" height="22" rx="6" fill="#0069FF" />
+                <rect width="22" height="22" rx="6" fill="#272856" />
                 <path d="M7.5 6.75h2l.9 2.25-1.2.8a5.7 5.7 0 0 0 2.75 2.75l.8-1.2 2.25.9v2a.75.75 0 0 1-.75.75A8.33 8.33 0 0 1 6.75 7.5a.75.75 0 0 1 .75-.75Z" stroke="#FCFBF8" />
               </svg>
               {r.callLog.name}
@@ -56,7 +56,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
               r.callLog.rows.map((row) => (
                 <li class="flex items-center justify-between">
                   <span class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-                    <svg class="size-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#2C67F6" /><path d={check} stroke="#FCFBF8" stroke-width="1.275" /></svg>
+                    <svg class="size-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#272856" /><path d={check} stroke="#FCFBF8" stroke-width="1.275" /></svg>
                     {row.label}
                   </span>
                   <span class="text-xs leading-4 text-muted">{row.time}</span>
@@ -74,12 +74,12 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         <div class={`${card} w-[250px] bg-mint-tint`} style="left:1182.8px;top:360px" data-m={m("insurance")}>
           <div class="flex items-center justify-between gap-4">
             <span class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#071A31" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#272856" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
               {r.insurance.title}
             </span>
             <span class="text-xs leading-4 text-body">{r.insurance.date}</span>
           </div>
-          <span class="mt-2 inline-block rounded-md bg-[#eff5fe] px-2 py-0.5 text-[11px] leading-[14px] font-medium tracking-[0.02em] text-brand-text">{r.insurance.badge}</span>
+          <span class="mt-2 inline-block rounded-md bg-[#f7f3e8] px-2 py-0.5 text-[11px] leading-[14px] font-medium tracking-[0.02em] text-brand-text">{r.insurance.badge}</span>
           <div class="mt-2.5 flex justify-between gap-4 rounded-lg bg-canvas px-3 py-2.5">
             <span>
               <span class="block text-[13px] leading-[17px] text-ink">{r.insurance.plan}</span>
@@ -90,7 +90,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         </div>
         <div class={`${card} w-[250px] bg-lime-tint`} style="left:617.2px;top:707px" data-m={m("weekly")}>
           <p class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#071A31" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#272856" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
             {r.weekly.title}
           </p>
           <ul class="mt-2.5 flex w-[220px] flex-col gap-1">
@@ -106,7 +106,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         </div>
         <div class={`${card} res-refill w-[250px]`} style="left:57.6px;top:737px" data-m={m("refill")}>
           <p class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-            <svg class="size-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#2C67F6" /><path d={check} stroke="#FCFBF8" stroke-width="1.275" /></svg>
+            <svg class="size-4" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#272856" /><path d={check} stroke="#FCFBF8" stroke-width="1.275" /></svg>
             {r.refill.title}
           </p>
           <p class="mt-1 pl-6 text-xs leading-4 text-muted">{r.refill.meta}</p>
@@ -117,7 +117,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
       </div>
 
       <div class="res-text relative mx-auto flex max-w-[718px] flex-col items-center px-4 text-center">
-        <p class="text-[64px] leading-[1.1] font-medium tracking-[-0.03em] text-[#2d4ebc] lg:text-[104px]" data-count={r.stat}>{r.stat}</p>
+        <p class="text-[64px] leading-[1.1] font-medium tracking-[-0.03em] text-[#e5ca76] lg:text-[104px]" data-count={r.stat}>{r.stat}</p>
         <h2 id="resolved-title" class="mt-5 text-h1 font-medium text-balance text-ink" data-split="chars">{r.title}</h2>
         <p class="mt-2.5 max-w-[504px] text-lead text-muted" data-split="words">{r.description}</p>
       </div>
@@ -132,11 +132,10 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
   .res-refill {
     background:
       radial-gradient(42% 42% at 50% 48%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.35) 60%, rgb(255 255 255 / 0)),
-      radial-gradient(45% 75% at 0% 100%, #7baff9, rgb(158 197 250 / 0.7) 45%, rgb(200 222 251 / 0)),
-      radial-gradient(50% 60% at 55% 105%, #7fd3cb, rgb(171 228 221 / 0.6) 50%, rgb(208 240 234 / 0)),
-      radial-gradient(45% 70% at 0% 0%, #9ce1de, rgb(190 234 230 / 0.7) 50%, rgb(221 243 239 / 0)),
-      radial-gradient(55% 90% at 100% 35%, #e0eea0, rgb(232 243 194 / 0.75) 50%, rgb(240 247 222 / 0)),
-      #ecf7f1;
+      radial-gradient(45% 75% at 0% 100%, rgb(39 40 88 / 0.4), rgb(39 40 88 / 0.2) 45%, rgb(39 40 88 / 0)),
+      radial-gradient(50% 60% at 55% 105%, rgb(229 202 118 / 0.55), rgb(229 202 118 / 0.25) 50%, rgb(229 202 118 / 0)),
+      radial-gradient(55% 90% at 100% 35%, rgb(229 202 118 / 0.7), rgb(229 202 118 / 0.35) 50%, rgb(229 202 118 / 0)),
+      var(--canvas-2);
   }
 
   /* Desktop: the Figma 1440×1015 composition, scaled to fit smaller laptops. */

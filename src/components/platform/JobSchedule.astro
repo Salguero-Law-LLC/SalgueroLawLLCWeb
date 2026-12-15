@@ -1,5 +1,5 @@
 ---
-import { howItWorks } from "@/config/pages/platform";
+import { howItWorks } from "@/config/pages/servicios";
 import Avatar from "./Avatar.astro";
 import { mockCard, pillTone } from "./mock";
 
@@ -7,8 +7,8 @@ import { mockCard, pillTone } from "./mock";
 const s = howItWorks.schedule;
 const slotClass = {
   "-": "bg-[#f6f7f9] text-[#656e78]",
-  o: "border border-[#c9dbfa] bg-white text-[#2457d6]",
-  x: "bg-brand text-white shadow-[0_4px_10px_-2px_rgb(44_103_246/0.28)]",
+  o: "border border-[#d6d7ea] bg-white text-[#272856]",
+  x: "bg-brand text-ink-2 shadow-[0_4px_10px_-2px_rgb(39_40_88/0.28)]",
 } as const;
 type Slot = keyof typeof slotClass;
 ---
@@ -17,12 +17,12 @@ type Slot = keyof typeof slotClass;
   <div class:list={["absolute top-[112px] left-[40px] w-[440px] px-5 pt-[17px] pb-5", mockCard]} data-a="s" style="--i:0">
     <div class="flex items-center justify-between">
       <span class="flex items-center gap-2">
-        <Avatar src={s.calendarAvatar} size={22} class="ring-1 ring-[rgb(12_26_47/0.06)]" />
+        <Avatar src={s.calendarAvatar} size={22} class="ring-1 ring-[rgb(39_40_88/0.06)]" />
         <span class="text-sm leading-[17px] font-medium text-ink-2">{s.calendarTitle}</span>
       </span>
-      <span class="flex h-5 items-center gap-1.5 rounded-full bg-[#e7f5f0] px-2">
-        <span class="hiw-dot size-1.5 rounded-full bg-[#3e887e]"></span>
-        <span class="font-mono text-xs leading-[14px] font-medium text-[#2f6f61]">{s.synced}</span>
+      <span class="flex h-5 items-center gap-1.5 rounded-full bg-[#e6e7f4] px-2">
+        <span class="hiw-dot size-1.5 rounded-full bg-[#272856]"></span>
+        <span class="font-mono text-xs leading-[14px] font-medium text-[#272856]">{s.synced}</span>
       </span>
     </div>
     <div class="mt-[14px] grid grid-cols-5 gap-x-[7.5px]">
@@ -62,8 +62,8 @@ type Slot = keyof typeof slotClass;
 
   <div class:list={["absolute top-[396px] left-[510px] flex h-10 items-center gap-2 px-[14px]", mockCard]} data-a="s" style="--i:4">
     <svg class="size-4 shrink-0" viewBox="0 0 18 18" fill="none">
-      <circle cx="9" cy="9" r="9" fill="#3e887e"></circle>
-      <path d="M5.5 9.2l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="9" cy="9" r="9" fill="#e5ca76"></circle>
+      <path d="M5.5 9.2l2.3 2.3 4.7-4.9" stroke="#272856" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
     <span class="text-xs leading-[14px] font-medium text-[#3f464d]" data-a="x" style="--i:5">{s.confirmation}</span>
   </div>

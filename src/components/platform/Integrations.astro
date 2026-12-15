@@ -1,6 +1,6 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { integrations } from "@/config/pages/platform";
+import { integrations } from "@/config/pages/servicios";
 
 /**
  * Integrations: heading + two endless rows of integration cards (first row scrolls left, second right),
@@ -8,7 +8,7 @@ import { integrations } from "@/config/pages/platform";
  * read by screen readers. Speed in px/s comes from the config. Stops with "reduce motion".
  * Hovering a row eases it to a stop (and back); the card under the pointer lifts.
  */
-const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
+const darkMarks = new Set(["#272856"]);
 ---
 
 <section id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
@@ -26,7 +26,7 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
           {[0, 1, 2].flatMap((copy) =>
             row.map((item) => (
               <li
-                class="marquee-chip flex h-[72px] shrink-0 items-center gap-[14px] rounded-[20px] bg-white py-3 pr-7 pl-3 shadow-[0_2px_8px_0_rgb(12_26_47/0.04)]"
+                class="marquee-chip flex h-[72px] shrink-0 items-center gap-[14px] rounded-[20px] bg-white py-3 pr-7 pl-3 shadow-[0_2px_8px_0_rgb(39_40_88/0.04)]"
                 aria-hidden={copy > 0 ? "true" : undefined}
               >
                 <span
@@ -73,7 +73,7 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
     }
     .marquee-chip:hover {
       translate: 0 -3px;
-      box-shadow: 0 14px 28px -12px rgb(12 26 47 / 0.18);
+      box-shadow: 0 14px 28px -12px rgb(14 15 32 / 0.18);
     }
   }
   @keyframes marquee-left {

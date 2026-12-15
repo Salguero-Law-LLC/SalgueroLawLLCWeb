@@ -59,7 +59,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
                       {pad(i)} {item.label}
                     </p>
                     <p class="flex items-center gap-2 rounded-full bg-canvas px-3 py-1.5 text-[13px] leading-[17px] text-ink">
-                      <span class="size-1.5 rounded-full bg-[#6bb1ff]" aria-hidden="true" />
+                      <span class="size-1.5 rounded-full bg-[#e5ca76]" aria-hidden="true" />
                       {j.live}
                     </p>
                   </div>
@@ -80,13 +80,13 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 <style>
   .job-card {
+    /* Only navy and gold as translucent washes. */
     background:
       radial-gradient(42% 42% at 50% 48%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.35) 60%, rgb(255 255 255 / 0)),
-      radial-gradient(45% 75% at 0% 100%, #7baff9, rgb(158 197 250 / 0.7) 45%, rgb(200 222 251 / 0)),
-      radial-gradient(50% 60% at 55% 105%, #7fd3cb, rgb(171 228 221 / 0.6) 50%, rgb(208 240 234 / 0)),
-      radial-gradient(45% 70% at 0% 0%, #9ce1de, rgb(190 234 230 / 0.7) 50%, rgb(221 243 239 / 0)),
-      radial-gradient(55% 90% at 100% 35%, #e0eea0, rgb(232 243 194 / 0.75) 50%, rgb(240 247 222 / 0)),
-      #ecf7f1;
+      radial-gradient(45% 75% at 0% 100%, rgb(39 40 88 / 0.4), rgb(39 40 88 / 0.2) 45%, rgb(39 40 88 / 0)),
+      radial-gradient(50% 60% at 55% 105%, rgb(229 202 118 / 0.55), rgb(229 202 118 / 0.25) 50%, rgb(229 202 118 / 0)),
+      radial-gradient(55% 90% at 100% 35%, rgb(229 202 118 / 0.7), rgb(229 202 118 / 0.35) 50%, rgb(229 202 118 / 0)),
+      var(--canvas-2);
   }
   /* Mock-up scale – refined by the script to fit the card exactly. */
   [data-jobs] {

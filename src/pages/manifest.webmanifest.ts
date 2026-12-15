@@ -10,7 +10,7 @@ export const GET: APIRoute = () =>
       start_url: "/",
       display: "standalone",
       background_color: "#fcfbf8",
-      theme_color: "#2c67f6",
+      theme_color: "#272856",
       icons: [{ src: "/favicon.svg", sizes: "any", type: "image/svg+xml" }],
     }),
     { headers: { "Content-Type": "application/manifest+json" } },

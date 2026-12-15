@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
-import { hero } from "@/config/pages/platform";
+import { hero } from "@/config/pages/servicios";
 import { getImage } from "@/lib/images";
 
 /**
@@ -25,7 +25,7 @@ import { getImage } from "@/lib/images";
       />
       <!-- Figma overlay is 962px tall on a 600px card, so only its top 62% shows -->
       <div
-        class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_20_20/0.62)_0%,rgb(19_44_52/0.35)_88%,rgb(21_49_56/0.355)_100%)]"
+        class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_15_32/0.62)_0%,rgb(25_26_54/0.35)_88%,rgb(28_29_60/0.355)_100%)]"
         aria-hidden="true"
       >
       </div>
@@ -40,7 +40,7 @@ import { getImage } from "@/lib/images";
         <Button
           href={hero.cta.href}
           size="lg"
-          class="rounded-[22px] text-base shadow-[0_0_24px_0_rgb(44_103_246/0.45)]"
+          class="rounded-[22px] text-base shadow-[0_0_24px_0_rgb(39_40_88/0.45)]"
         >
           {hero.cta.label}
         </Button>

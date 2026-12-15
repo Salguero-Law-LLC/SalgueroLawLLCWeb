@@ -1,5 +1,5 @@
 ---
-import { howItWorks } from "@/config/pages/platform";
+import { howItWorks } from "@/config/pages/servicios";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";
 import { mockShadow, mockTile } from "./mock";
@@ -25,10 +25,10 @@ const rowPos = [
 
 <div class="absolute inset-0" aria-hidden="true">
   <svg class="absolute top-[96px] left-[40px] h-[383px] w-[748px]" viewBox="0 0 748 383" fill="none">
-    <path d="M72 88C150 88 170 192 236 192" stroke="#0C1A2F" stroke-width="1.6" stroke-linecap="round"></path>
+    <path d="M72 88C150 88 170 192 236 192" stroke="#272856" stroke-width="1.6" stroke-linecap="round"></path>
     <path class="hiw-flow" d="M72 192H236" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
     <path class="hiw-flow" d="M72 296C150 296 170 192 236 192" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
-    <path d="M316 192C366 192 370 81 420 81" stroke="#0C1A2F" stroke-width="1.6" stroke-linecap="round"></path>
+    <path d="M316 192C366 192 370 81 420 81" stroke="#272856" stroke-width="1.6" stroke-linecap="round"></path>
     <path class="hiw-flow" d="M316 192C366 192 370 191 420 191" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
     <path class="hiw-flow" d="M316 192C366 192 370 301 420 301" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
   </svg>
@@ -40,7 +40,7 @@ const rowPos = [
           class:list={[
             "flex size-12 items-center justify-center rounded-full",
             mockShadow,
-            i === 0 ? "bg-brand text-white" : "bg-sky-mist text-ink-2 opacity-55",
+            i === 0 ? "bg-brand text-ink-2" : "bg-sky-mist text-ink-2 opacity-55",
           ]}
         >
           <svg class="size-5" viewBox="0 0 20 20" fill="none">
@@ -88,7 +88,7 @@ const rowPos = [
         <span
           class:list={[
             "hiw-status rounded-full px-2.5 py-1 text-xs leading-[14px] font-medium text-ink-2",
-            i === 0 ? "bg-[#c8defb]" : "bg-[#f1f6fe]",
+            i === 0 ? "bg-[#d6d7ea]" : "bg-[#f5f3ec]",
           ]}
           style={`--b:${i}`}
         >

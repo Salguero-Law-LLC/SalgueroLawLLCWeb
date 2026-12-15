@@ -1,14 +1,14 @@
 ---
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { history } from "@/config/pages/about";
+import { history } from "@/config/pages/nosotros";
 
 /**
  * "Company History" (Figma "History", 1440×976): a dial of ticks above a horizontal
- * timeline. The centre card sits on a blue "spotlight"; the track slides one card per
+ * timeline. The centre card sits on a gold "spotlight"; the track slides one card per
  * step (prev / next buttons, drag / swipe, arrow keys, click a side card, autoplay every few
  * seconds) and the dial turns 4° per step, as on the Framer site. While dragging, track and dial follow
- * the pointer; the ticks around the centre light up blue. Without JavaScript the start card is centred.
+ * the pointer; the ticks around the centre light up gold. Without JavaScript the start card is centred.
  * Text motion (Framer): heading letters pop, subtitle and card texts un-blur, card titles pop.
  */
 const h = history;
@@ -20,7 +20,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
 ---
 
 <section class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`}>
-  <div class="glow -top-[120px] -left-[200px] h-[520px] w-[760px] bg-[#7baff9] opacity-45" aria-hidden="true"></div>
+  <div class="glow -top-[120px] -left-[200px] h-[520px] w-[760px] bg-[#b4b6dd] opacity-45" aria-hidden="true"></div>
   <div class="glow top-[380px] left-[calc(50%-300px)] h-[420px] w-[600px] bg-brand opacity-25" aria-hidden="true"></div>
   <div class="glow top-[520px] left-[calc(50%+180px)] h-[560px] w-[760px] bg-violet-tint opacity-45" aria-hidden="true"></div>
 
@@ -48,7 +48,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
           />
         ))
       }
-      <line class="dial-needle" x1="0" y1="400" x2="0" y2="464" stroke="#2c67f6" stroke-width="3" stroke-linecap="round" />
+      <line class="dial-needle" x1="0" y1="400" x2="0" y2="464" stroke="#272856" stroke-width="3" stroke-linecap="round" />
     </svg>
 
     <div class="spotlight absolute top-0 left-1/2 h-full -translate-x-1/2 rounded-[28px] bg-white/95" aria-hidden="true"></div>
@@ -79,7 +79,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     <button type="button" class="nav-btn flex size-12 items-center justify-center rounded-full bg-sky-tint text-lg font-medium text-ink transition-colors hover:bg-sky" data-prev aria-label={h.labels.prev}>
       <span class="arrow" aria-hidden="true" style="--nudge:-3px">←</span>
     </button>
-    <button type="button" class="nav-btn flex size-12 items-center justify-center rounded-full bg-brand text-lg font-medium text-white transition-colors hover:bg-brand-hover" data-next aria-label={h.labels.next}>
+    <button type="button" class="nav-btn flex size-12 items-center justify-center rounded-full bg-brand text-lg font-medium text-ink-2 transition-colors hover:bg-brand-hover" data-next aria-label={h.labels.next}>
       <span class="arrow" aria-hidden="true" style="--nudge:3px">→</span>
     </button>
   </div>
@@ -90,8 +90,8 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     --cw: min(340px, calc(100vw - 50px));
     background:
       linear-gradient(180deg, #fff, rgb(255 255 255 / 0.85) 35%, rgb(255 255 255 / 0) 70%),
-      radial-gradient(70% 75% at 0% 105%, #eba451, rgb(243 199 146 / 0.75) 40%, rgb(249 231 203 / 0)),
-      radial-gradient(75% 80% at 100% 100%, #dceb96, rgb(234 243 188 / 0.7) 45%, rgb(244 248 223 / 0)),
+      radial-gradient(70% 75% at 0% 105%, #e5ca76, rgb(229 202 118 / 0.75) 40%, rgb(229 202 118 / 0)),
+      radial-gradient(75% 80% at 100% 100%, #e5ca76, rgb(229 202 118 / 0.7) 45%, rgb(229 202 118 / 0)),
       #fdfcf7;
   }
   .glow {
@@ -120,7 +120,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     transition: transform var(--dur) var(--ease);
   }
   .tick {
-    stroke: #0c1a2f;
+    stroke: #272856;
     transform: rotate(var(--a));
     transition:
       stroke 0.45s ease,
@@ -128,7 +128,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
       transform 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
   }
   .tick[data-hl] {
-    stroke: #2c67f6;
+    stroke: #272856;
   }
   .tick[data-hl="1"] {
     stroke-opacity: 0.9;
@@ -149,8 +149,8 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
   }
   .spotlight {
     width: var(--cw);
-    outline: 2px solid rgb(44 103 246 / 0.9);
-    box-shadow: 0 20px 56px -8px rgb(44 103 246 / 0.25);
+    outline: 2px solid rgb(229 202 118 / 0.9);
+    box-shadow: 0 20px 56px -8px rgb(229 202 118 / 0.35);
   }
   .stage {
     touch-action: pan-y;
@@ -172,12 +172,12 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
       box-shadow 0.45s ease;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 16px 40px -12px rgb(12 26 47 / 0.08);
+    box-shadow: 0 16px 40px -12px rgb(14 15 32 / 0.08);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .history:not([data-dragging]) .card:not([aria-current]):hover {
       translate: 0 -4px;
-      box-shadow: 0 24px 48px -16px rgb(12 26 47 / 0.14);
+      box-shadow: 0 24px 48px -16px rgb(14 15 32 / 0.14);
     }
     .nav-btn:hover .arrow {
       translate: var(--nudge) 0;
@@ -201,10 +201,10 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     opacity: 0.5;
   }
   .bars {
-    background: repeating-linear-gradient(90deg, #0c1a2f 0 1.5px, transparent 1.5px 6.4px);
+    background: repeating-linear-gradient(90deg, #272856 0 1.5px, transparent 1.5px 6.4px);
   }
   .bars-on {
-    background: repeating-linear-gradient(90deg, #2c67f6 0 1.5px, transparent 1.5px 6.4px);
+    background: repeating-linear-gradient(90deg, #272856 0 1.5px, transparent 1.5px 6.4px);
   }
 </style>
 

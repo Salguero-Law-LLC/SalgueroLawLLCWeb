@@ -1,5 +1,5 @@
 ---
-import { features, type FeatureArt } from "@/config/pages/platform";
+import { features, type FeatureArt } from "@/config/pages/servicios";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";
 import { mockShadow, mockTile } from "./mock";
@@ -20,7 +20,7 @@ const person = "flex h-16 items-center gap-3 rounded-[16px] bg-canvas px-3";
 const dash = "fa-conn border-dashed opacity-30";
 const check = "M4.6 12 8.75 16.15 17.5 7.4";
 const bars = [3, 14, 21, 5, 18, 25, 8, 13, 20, 8, 9, 17, 9, 10];
-const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } as const;
+const slotColor = { o: "bg-[#d6d7ea]", "-": "bg-[#d0d3d8]", x: "bg-[#f2e5b9]" } as const;
 ---
 
 <div class="feature-art relative shrink-0" aria-hidden="true">
@@ -44,9 +44,9 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
             <span class="text-[15px] leading-[19px] font-medium text-ink">{t.records.person.name}</span>
             <span class="text-[13px] leading-4 text-muted">{t.records.person.detail}</span>
           </span>
-          <span class:list={["fa-badge absolute -top-[7px] right-[10px] flex size-[22px] items-center justify-center rounded-full bg-[#6bb1ff]", mockShadow]} data-b="pop" style="--i:5;--k:1">
+          <span class:list={["fa-badge absolute -top-[7px] right-[10px] flex size-[22px] items-center justify-center rounded-full bg-[#e5ca76]", mockShadow]} data-b="pop" style="--i:5;--k:1">
             <svg class="size-3" viewBox="0 0 22 22" fill="none">
-              <path d={check} stroke="#fcfbf8" stroke-width="1.85" />
+              <path d={check} stroke="#272856" stroke-width="1.85" />
             </svg>
           </span>
         </div>
@@ -75,23 +75,23 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
             />
           </svg>
         </span>
-        <span class:list={["absolute top-[51px] left-[62px] w-[54px] border-t-[3px] border-[#988abf]", dash]} />
+        <span class:list={["absolute top-[51px] left-[62px] w-[54px] border-t-[3px] border-[#272856]", dash]} />
         <div class:list={["absolute top-0 left-[126px] flex size-[104px] items-center justify-center rounded-[24px]", mockTile, mockShadow]} data-b="pop" style="--i:0">
           <svg class="size-[54px]" viewBox="0 0 54 54" fill="none">
-            <circle cx="27" cy="27.5" r="23.885" stroke="#071A31" stroke-width="4.569" />
-            <path d="M16.615 15.039v24.923M37.385 15.039v24.923M16.615 27.5h20.77" stroke="#071A31" stroke-width="4.569" stroke-linecap="round" />
-            <circle cx="37.4" cy="16.45" r="5.4" fill="#C3DFFE" />
+            <circle cx="27" cy="27.5" r="23.885" stroke="#272856" stroke-width="4.569" />
+            <path d="M16.615 15.039v24.923M37.385 15.039v24.923M16.615 27.5h20.77" stroke="#272856" stroke-width="4.569" stroke-linecap="round" />
+            <circle cx="37.4" cy="16.45" r="5.4" fill="#d6d7ea" />
           </svg>
         </div>
-        <span class:list={["absolute top-[51px] left-[240px] w-[54px] border-t-[3px] border-[#988abf]", dash]} />
+        <span class:list={["absolute top-[51px] left-[240px] w-[54px] border-t-[3px] border-[#272856]", dash]} />
         <span
-          class="absolute top-[26px] left-[304px] flex size-[52px] items-center justify-center rounded-full bg-brand text-[15px] leading-[19px] font-semibold text-canvas"
+          class="absolute top-[26px] left-[304px] flex size-[52px] items-center justify-center rounded-full bg-brand text-[15px] leading-[19px] font-semibold text-ink-2"
           data-b="pop"
           style="--i:2"
         >
           {t.language.badge}
         </span>
-        <span class:list={["absolute top-[104px] left-[176px] h-10 border-l-[3px] border-[#988abf]", dash]} />
+        <span class:list={["absolute top-[104px] left-[176px] h-10 border-l-[3px] border-[#272856]", dash]} />
         <div class:list={["absolute top-[144px] left-[29px] flex h-[66px] w-[297px] flex-col justify-center gap-1 rounded-[16px] px-[18px]", surface]} data-b="up" style="--i:3">
           <span class="text-[15px] leading-[19px] font-medium tracking-[-0.015em] text-ink">{t.language.quote}</span>
           <span class="text-xs leading-[15px] text-body">{t.language.detail}</span>
@@ -106,7 +106,7 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
         <div class:list={["absolute top-0 left-0 flex size-16 items-center justify-center rounded-[24px]", mockTile, mockShadow]} data-b="pop" style="--i:0">
           <Mark class="size-8 text-ink" stroke={1.9} />
         </div>
-        <span class:list={["absolute top-[31px] left-[74px] w-[22px] border-t-[3px] border-[#96c4c1]", dash]} />
+        <span class:list={["absolute top-[31px] left-[74px] w-[22px] border-t-[3px] border-[#272856]", dash]} />
         <div class:list={["absolute top-0 left-[106px] w-[201px]", person]} data-b="up" style="--i:1">
           <Avatar src={t.handoff.person.avatar} size={40} />
           <span class="flex flex-col gap-0.5">
@@ -114,17 +114,17 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
             <span class="text-[13px] leading-4 text-muted">{t.handoff.person.detail}</span>
           </span>
         </div>
-        <span class:list={["absolute top-[31px] left-[317px] w-[22px] border-t-[3px] border-[#96c4c1]", dash]} />
+        <span class:list={["absolute top-[31px] left-[317px] w-[22px] border-t-[3px] border-[#272856]", dash]} />
         <span class:list={["fa-badge absolute top-1.5 left-[349px] flex size-[52px] items-center justify-center rounded-full bg-brand", mockShadow]} data-b="pop" style="--i:3;--k:1.5">
           <svg class="size-[22px]" viewBox="0 0 22 22" fill="none">
-            <path d={check} stroke="#fcfbf8" stroke-width="1.85" />
+            <path d={check} stroke="#272856" stroke-width="1.85" />
           </svg>
         </span>
-        <span class:list={["absolute top-16 left-[199px] h-8 border-l-[3px] border-[#96c4c1]", dash]} />
+        <span class:list={["absolute top-16 left-[199px] h-8 border-l-[3px] border-[#272856]", dash]} />
         <div class:list={["absolute top-24 left-[60px] h-[70px] w-[281px] rounded-[16px] px-4 pt-3", surface]} data-b="up" style="--i:2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] leading-[14px] font-medium text-ink-2">{t.handoff.summary}</span>
-            <span class="fa-ring flex h-5 items-center rounded-full bg-[#f6f9e8] px-2 text-[11px] leading-[14px] font-medium text-[#4d5c12]" data-b="pop" style="--i:4">
+            <span class="fa-ring flex h-5 items-center rounded-full bg-[#fcf8ec] px-2 text-[11px] leading-[14px] font-medium text-[#272856]" data-b="pop" style="--i:4">
               {t.handoff.status}
             </span>
           </div>
@@ -156,7 +156,7 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
               <span
                 class:list={[
                   "fa-badge flex h-[18px] items-center rounded-full px-2 text-[11px] leading-[14px]",
-                  row.tone === "blue" ? "bg-[#eef5ff] text-brand-text" : "bg-[#eef6dc] text-[#4d5c12]",
+                  row.tone === "blue" ? "bg-[#faf5e6] text-brand-text" : "bg-[#f7eed2] text-[#272856]",
                 ]}
                 data-b="pop"
                 style={`--i:${i + 2};--k:${i}`}
@@ -181,7 +181,7 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
           <div class="mt-2.5 grid grid-cols-5 gap-x-[3.5px] gap-y-[3px]">
             {t.rules.slots.flatMap((row) =>
               [...row].map((s) => (
-                <span class:list={["flex h-[22px] items-center justify-center text-[11px] leading-[14px] text-[#c2185b]", slotColor[s as keyof typeof slotColor]]}>
+                <span class:list={["flex h-[22px] items-center justify-center text-[11px] leading-[14px] text-[#272856]", slotColor[s as keyof typeof slotColor]]}>
                   {s === "x" ? t.rules.cancelled : null}
                 </span>
               )),
@@ -200,7 +200,7 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
             <span class="text-[13px] leading-4 text-muted">{t.rules.person.detail}</span>
           </span>
           <span
-            class="fa-badge absolute -top-3 left-[75px] flex h-[21px] items-center rounded-full bg-[#dfecfd] px-2 text-xs leading-[15px] font-semibold whitespace-nowrap text-brand-text"
+            class="fa-badge absolute -top-3 left-[75px] flex h-[21px] items-center rounded-full bg-[#e6e7f4] px-2 text-xs leading-[15px] font-semibold whitespace-nowrap text-brand-text"
             data-b="pop"
             style="--i:4;--k:2"
           >
@@ -221,15 +221,15 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
         <span class:list={["absolute top-[42px] left-[155px] h-[30px] border-l-[3px] border-[#a7a7a5]", dash]} />
         <div
           class:list={[
-            "absolute top-[72px] left-0 flex size-[84px] items-center justify-center rounded-[24px] shadow-[0_1px_3.5px_0_rgb(50_25_4/0.05),0_2px_15.5px_0_rgb(50_25_4/0.05)]",
+            "absolute top-[72px] left-0 flex size-[84px] items-center justify-center rounded-[24px] shadow-[0_1px_3.5px_0_rgb(39_40_88/0.05),0_2px_15.5px_0_rgb(39_40_88/0.05)]",
             mockTile,
           ]}
           data-b="pop"
           style="--i:1"
         >
           <svg class="size-[38px]" viewBox="0 0 38 38" fill="none">
-            <path d="M19 5.25 7.125 10v8.709c0 7.283 5.067 13.142 11.875 15.041 6.808-1.9 11.875-7.758 11.875-15.041V10L19 5.25Z" stroke="#071A31" stroke-width="2.375" stroke-linejoin="round" />
-            <path d="m13.933 19.5 3.484 3.484 6.808-6.967" stroke="#071A31" stroke-width="2.375" />
+            <path d="M19 5.25 7.125 10v8.709c0 7.283 5.067 13.142 11.875 15.041 6.808-1.9 11.875-7.758 11.875-15.041V10L19 5.25Z" stroke="#272856" stroke-width="2.375" stroke-linejoin="round" />
+            <path d="m13.933 19.5 3.484 3.484 6.808-6.967" stroke="#272856" stroke-width="2.375" />
           </svg>
         </div>
         <span class:list={["absolute top-[112px] left-[94px] w-10 border-t-[3px] border-[#a7a7a5]", dash]} />

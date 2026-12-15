@@ -4,6 +4,7 @@
  * Every text, number and image on the home page lives here.
  * Edit the values; the components in src/components/home/ render them.
  * Icons are SVG path data drawn on the grid noted next to each set.
+ * Testimonial names and figures are placeholders – replace with real data.
  */
 import { siteConfig } from "@/config/site";
 import { eyebrowIcons } from "@/config/pages/shared";
@@ -23,106 +24,106 @@ const flowIcons = {
 
 export const hero = {
   /** The heading is split in two lines; the animated waveform sits between "titleStart" and "titleEnd". */
-  titleStart: "Patient calls",
-  titleEnd: "handled",
-  titleLine2: "without the hold music",
+  titleStart: "Negocios globales,",
+  titleEnd: "estructurados",
+  titleLine2: "con claridad legal y fiscal",
   description:
-    "Halden is a new kind of front desk: an AI agent that answers, triages and books every patient request, then writes it straight into your clinic's systems.",
-  primary: { label: "Book a demo", href: siteConfig.cta.href },
+    "Firma con presencia en Estados Unidos que asesora a empresarios, inversionistas y profesionales para internacionalizar sus negocios, optimizar su carga tributaria y estructurar eficientemente sus operaciones.",
+  primary: { label: "Agendar consulta", href: siteConfig.cta.href },
   secondary: siteConfig.liveDemo,
   /** Background photo (src/assets/images). */
   image: "/images/home/hero-background.png",
 
   /** The flow diagram under the buttons (desktop and tablet). */
   flow: {
-    label: "How Halden handles a patient request",
-    note: "Most requests resolved\nin a single call",
+    label: "Cómo trabajamos tu caso, paso a paso",
+    note: "Diagnóstico integral\nantes de constituir",
     inputs: [
-      { label: "Phone calls", icon: flowIcons.phone },
-      { label: "Texts & web chat", icon: flowIcons.chat },
-      { label: "Referral faxes", icon: flowIcons.fax },
+      { label: "Tu empresa actual", icon: flowIcons.phone },
+      { label: "Objetivos y países", icon: flowIcons.chat },
+      { label: "Documentación", icon: flowIcons.fax },
     ],
     steps: [
-      { label: "Understand & triage", icon: flowIcons.plusCircle },
-      { label: "Book in your EHR", icon: flowIcons.calendar },
-      { label: "Confirm & follow up", icon: flowIcons.check },
+      { label: "Analizamos tu caso", icon: flowIcons.plusCircle },
+      { label: "Diseñamos la estructura", icon: flowIcons.calendar },
+      { label: "Implementamos y damos seguimiento", icon: flowIcons.check },
     ],
     outputs: [
-      { label: "Your schedule", icon: flowIcons.calendar },
-      { label: "Patient chart", icon: flowIcons.chart },
-      { label: "Team inbox", icon: flowIcons.inbox },
+      { label: "Estructura fiscal", icon: flowIcons.calendar },
+      { label: "Estructura corporativa", icon: flowIcons.chart },
+      { label: "Protección patrimonial", icon: flowIcons.inbox },
     ],
     call: {
-      name: "Halden",
-      status: "Calling Maya R. reminder",
-      live: "LIVE",
-      message: "Hi Maya, your visit with Dr. Patel is tomorrow at 10:40. Want to keep it?",
-      replies: ["Yes, keep it", "Reschedule"],
+      name: "Salguero Law",
+      status: "Analizando tu caso",
+      live: "EN VIVO",
+      message: "Revisamos tu situación jurídica, fiscal, corporativa y patrimonial para diseñar una solución a tu medida.",
+      replies: ["Agendar análisis", "Ver servicios"],
     },
   },
 };
 
-/** "98% resolved" section: big number in the middle, photos and mini cards around it. */
+/** "360°" section: big number in the middle, photos and mini cards around it. */
 export const resolved = {
-  stat: "98%",
-  title: "Of routine patient calls resolved without a wait",
-  description: "Bookings, reminders and insurance checks happen instantly, so your team has more time for patients.",
+  stat: "360°",
+  title: "De tu situación revisada antes de proponer una estructura",
+  description: "No nos limitamos a constituir sociedades: analizamos integralmente tu caso para diseñar soluciones eficientes y alineadas con la normativa internacional.",
   /** Photos around the number (decorative, so no alt text needed). */
   photos: {
-    reader: "/images/home/patient-outdoors.jpg",
-    family: "/images/home/grandfather-grandson.png",
-    corridor: "/images/home/clinic-corridor.jpg",
-    hands: "/images/home/caregiver-hands.png",
+    reader: "/images/home/triunfo_empresarial.jpg",
+    family: "/images/home/hombre_de_negocios.jpg",
+    corridor: "/images/home/business.jpg",
+    hands: "/images/home/empresas.jpg",
   },
   callLog: {
-    name: "Maya R.",
-    time: "0:01",
+    name: "Diagnóstico inicial",
+    time: "Paso 1",
     rows: [
-      { label: "Answered", time: "Mon 9:02" },
-      { label: "Booked", time: "Tue 10:40" },
+      { label: "Revisión fiscal", time: "Completada" },
+      { label: "Estructura propuesta", time: "En revisión" },
     ],
   },
   insurance: {
-    title: "Checking insurance…",
-    date: "Today",
-    badge: "Verified",
-    plan: "PPO plan",
-    member: "Member ··· 4471",
-    status: "Active",
+    title: "Revisión patrimonial…",
+    date: "Hoy",
+    badge: "Validado",
+    plan: "Holdings y sociedades",
+    member: "Expediente ··· 4471",
+    status: "Activo",
   },
   weekly: {
-    title: "Reviewing this week…",
+    title: "Resumen de tu caso…",
     rows: [
-      { label: "Calls answered", value: "412", accent: true },
-      { label: "No-shows", value: "−31%", accent: true },
-      { label: "Staff time saved", value: "2 hrs / day", accent: true },
-      { label: "Flagged for your team", value: "6", accent: false },
+      { label: "Áreas analizadas", value: "4", accent: true },
+      { label: "Jurisdicciones consideradas", value: "MX · EE. UU. · ES", accent: true },
+      { label: "Servicios disponibles", value: "6 líneas", accent: true },
+      { label: "Pendientes de tu parte", value: "1", accent: false },
     ],
   },
-  refill: { title: "Refill request sent to Dr. Kim", meta: "Priya S. · 2:17 am" },
+  refill: { title: "Propuesta de estructura enviada a revisión", meta: "Tu caso · hoy" },
 };
 
-/** "Results" band: testimonial + four numbers on the blue gradient. */
+/** "Results" band: testimonial + four numbers on the navy gradient. */
 export const results = {
-  eyebrow: { label: "Results", icon: eyebrowIcons.hourglass, tone: "white" as const },
-  title: "Clinics hear the difference\n",
-  titleMuted: "from the first week",
+  eyebrow: { label: "Resultados", icon: eyebrowIcons.s, tone: "white" as const },
+  title: "Lo que una estructura bien diseñada\n",
+  titleMuted: "puede hacer por tu negocio",
   quote: {
-    /** The quote is split in three parts; `highlight` is shown in light blue. */
-    before: "“In our first month Halden ",
-    highlight: "answered 4,200 calls and booked 610 visits",
-    after: " that would have gone straight to voicemail. My front desk finally gets to look up from the phone.”",
-    name: "Dr. Lena Ortiz",
-    role: "Practice owner, Brightwater Dermatology",
+    /** The quote is split in three parts; `highlight` is shown in gold. */
+    before: "“Con Salguero Law ",
+    highlight: "analizamos todo antes de constituir",
+    after: ": lo jurídico, lo fiscal, lo corporativo y lo patrimonial. Recién entonces diseñamos. Esa es la diferencia.”",
+    name: "Joan Salguero",
+    role: "CEO y fundador de Salguero Law",
     image: "/images/home/dr-lena-ortiz.png",
-    imageAlt: "Portrait of Dr. Lena Ortiz",
+    imageAlt: "Retrato de un cliente corporativo",
   },
   /** Numbers count up when they scroll into view (prefix and suffix are kept). */
   stats: [
-    { value: "24/7", label: "Calls answered, nights\nand weekends", count: false },
-    { value: "$12k", label: "Recovered per location\nevery month", count: true },
-    { value: "30+", label: "Languages patients\ncan book in", count: true },
-    { value: "94%", label: "Calls handled\nend to end", count: true },
+    { value: "6", label: "Líneas de servicio\nespecializado", count: true },
+    { value: "4", label: "Áreas analizadas\nen cada caso", count: true },
+    { value: "5 %", label: "Comisión del\nReferral Partner Program", count: true },
+    { value: "360°", label: "Visión integral\nde tu operación", count: false },
   ],
 };
 
@@ -131,56 +132,56 @@ export type PillTone = "blue" | "sky" | "mint" | "violet" | "grey";
 
 /** "How it works": four jobs, switched by tabs (and by scrolling on desktop). */
 export const jobs = {
-  eyebrow: { label: "How it works", icon: eyebrowIcons.hourglass, tone: "sky" as const },
-  title: "Four jobs off your plate.\n",
-  titleMuted: "Done for you, day and night.",
+  eyebrow: { label: "Cómo trabajamos", icon: eyebrowIcons.s, tone: "sky" as const },
+  title: "Un método claro,\n",
+  titleMuted: "de principio a fin.",
   description:
-    "Your phones ring faster than your team can answer, and every missed call can mean a lost patient. Start with one job, or turn on all four.",
-  live: "Live today",
-  tabsLabel: "Halden jobs",
+    "Internacionalizar sin un diagnóstico previo suele salir caro. Empezamos con una sola línea de servicio o diseñamos la estructura completa.",
+  live: "Desde la primera consulta",
+  tabsLabel: "Fases del método Salguero Law",
   items: [
     {
       id: "answer",
-      label: "Answer",
-      title: "Every call picked up.",
-      description: "Halden answers calls, texts and website chats right away, day or night, in the patient’s own language.",
+      label: "Diagnosticar",
+      title: "Entendemos tu punto de partida.",
+      description: "Revisamos tu situación jurídica, fiscal, corporativa y patrimonial, y dónde operas hoy: México, Estados Unidos o España.",
     },
     {
       id: "schedule",
-      label: "Schedule",
-      title: "Booked straight into your EHR.",
-      description: "Halden finds the right provider, visit type and open slot, then books it while the patient is still on the line.",
+      label: "Diseñar",
+      title: "Una estructura a tu medida.",
+      description: "Comparamos jurisdicciones y diseñamos la estructura fiscal y corporativa alineada con la normativa internacional.",
     },
     {
       id: "verify",
-      label: "Verify",
-      title: "Insurance checked before they arrive.",
-      description: "Eligibility, copays and referrals are confirmed in seconds, so there are no surprises at the front desk.",
+      label: "Implementar",
+      title: "Constitución y operación ordenadas.",
+      description: "Constituimos sociedades, coordinamos la banca internacional y dejamos tu operación lista para crecer.",
     },
     {
       id: "follow-up",
-      label: "Follow up",
-      title: "No patient falls through the cracks.",
-      description: "Reminders, confirmations and waitlist fills go out on their own, and every reply lands with your team.",
+      label: "Acompañar",
+      title: "Seguimiento continuo.",
+      description: "Damos seguimiento a obligaciones, cambios normativos y nuevas etapas de tu expansión internacional.",
     },
   ],
 
   /** Mock-up content for each job (illustrations built in HTML/CSS). */
   answer: {
-    channels: ["Call", "Text", "Web chat"],
-    live: "Live",
-    header: { title: "Conversations right now", meta: "3 active · 0 on hold" },
+    channels: ["Consulta", "Videollamada", "Correo"],
+    live: "En curso",
+    header: { title: "Conversaciones con clientes", meta: "3 casos activos · 0 en espera" },
     conversations: [
-      { name: "Call · Maya R.", text: "Wants to reschedule", status: "Answering", avatar: "/images/home/avatar-maya-call.png" },
-      { name: "Text · Daniel K.", text: "New patient question", status: "Replied", avatar: "/images/home/avatar-daniel-text.png" },
-      { name: "Web chat · Ana L.", text: "Saturday hours?", status: "Answered", avatar: "/images/home/avatar-ana-chat.png" },
+      { name: "Llamada · Cliente MX", text: "Quiere expandirse a EE. UU.", status: "Analizando", avatar: "/images/home/avatar-maya-call.png" },
+      { name: "Correo · Inversionista", text: "Revisa su estructura fiscal", status: "Respondido", avatar: "/images/home/avatar-daniel-text.png" },
+      { name: "Videollamada · Emprendedor", text: "Holding internacional", status: "Agendado", avatar: "/images/home/avatar-ana-chat.png" },
     ],
   },
   schedule: {
-    calendar: "Dr. Patel · Week of Nov 16",
+    calendar: "Cronograma · Semana del 16 nov",
     doctorAvatar: "/images/home/avatar-dr-patel.jpg",
-    synced: "EHR synced",
-    days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    synced: "Plan sincronizado",
+    days: ["Lun", "Mar", "Mié", "Jue", "Vie"],
     times: ["9:00", "9:30", "10:00", "10:30", "11:00"],
     /** Slot state per day and time: 0 = taken, 1 = open, 2 = just booked. */
     slots: [
@@ -190,36 +191,36 @@ export const jobs = {
       [0, 1, 0, 2, 1],
       [1, 0, 0, 1, 0],
     ],
-    quote: "“Thursday morning works for me.”",
-    booked: { title: "Maya R. · Follow-up visit", meta: "Thu, Nov 19 · 10:30 AM · Dr. Patel", status: "Booked" },
-    sms: "Confirmation text sent to (415) ··· 0192",
+    quote: "“El jueves por la mañana me funciona.”",
+    booked: { title: "Cliente · Sesión de diseño", meta: "Jue, 19 nov · 10:30 · Equipo Salguero Law", status: "Agendado" },
+    sms: "Confirmación enviada a tu correo",
     patientAvatar: "/images/home/avatar-maya.jpg",
   },
   verify: {
-    patient: { name: "Daniel K. · New patient", plan: "Aetna PPO · Member ID ···· 4821", status: "Verified", avatar: "/images/home/avatar-daniel.jpg" },
+    patient: { name: "Caso MX · Nuevas operaciones", plan: "Revisión fiscal y corporativa", status: "Validado", avatar: "/images/home/avatar-daniel.jpg" },
     rows: [
-      { label: "Eligibility", value: "Active" },
-      { label: "Specialist copay", value: "$35" },
-      { label: "Deductible met", value: "$1,240 / $1,500" },
-      { label: "Prior authorization", value: "Not required" },
-      { label: "Referral on file", value: "Received via eFax" },
+      { label: "Situación jurídica", value: "Revisada" },
+      { label: "Carga tributaria", value: "Optimizable" },
+      { label: "Estructura actual", value: "Documentada" },
+      { label: "Riesgo patrimonial", value: "Evaluado" },
+      { label: "Jurisdicciones propuestas", value: "MX · EE. UU. · ES" },
     ],
-    timer: "Checked in 8 seconds",
-    payer: { label: "Payer API", status: "200 OK" },
-    note: "Copay shared with patient by text",
+    timer: "Revisión inicial en 48 h",
+    payer: { label: "Equipo legal-fiscal", status: "200 OK" },
+    note: "Resumen compartido con el cliente",
   },
   followUp: {
     timeline: [
-      { tag: "48h before", title: "Reminder sent", text: "“See you Thursday at 10:30, Maya. Reply C to confirm.”", status: "Sent", tone: "blue" as PillTone, avatar: "/images/home/avatar-maya.jpg" },
-      { tag: "Patient replied", title: "Appointment confirmed", text: "Confirmed by text", status: "Confirmed", tone: "mint" as PillTone, avatar: "/images/home/avatar-maya.jpg" },
-      { tag: "Cancellation · 9:00 slot", title: "Waitlist filled", text: "Ana L. booked the open slot in 4 min", status: "Filled", tone: "violet" as PillTone, avatar: "/images/home/avatar-ana.jpg" },
-      { tag: "After visit", title: "Feedback request", text: "“How was your visit today?” · 4.9★ avg", status: "Scheduled", tone: "grey" as PillTone, avatar: "/images/home/avatar-daniel.jpg" },
+      { tag: "48 h antes", title: "Recordatorio de sesión", text: "“Nos vemos el jueves 10:30. Confirma asistencia.”", status: "Enviado", tone: "blue" as PillTone, avatar: "/images/home/avatar-maya.jpg" },
+      { tag: "Cliente confirmó", title: "Sesión agendada", text: "Confirmado por correo", status: "Confirmado", tone: "mint" as PillTone, avatar: "/images/home/avatar-maya.jpg" },
+      { tag: "Hito completado", title: "Sociedad constituida", text: "Cliente registrado en 4 días", status: "Completado", tone: "violet" as PillTone, avatar: "/images/home/avatar-ana.jpg" },
+      { tag: "Seguimiento", title: "Revisión trimestral", text: "“¿Cómo avanzó la operación?” · Revisión programada", status: "Programado", tone: "grey" as PillTone, avatar: "/images/home/avatar-daniel.jpg" },
     ],
     phone: {
-      sender: "Brightwater Derm",
-      incoming: "See you Thu at 10:30. Reply C to confirm.",
-      reply: "C",
-      confirmed: "You’re confirmed ✓",
+      sender: "Salguero Law",
+      incoming: "Nos vemos el jueves 10:30. Responde SÍ para confirmar.",
+      reply: "SÍ",
+      confirmed: "Confirmado ✓",
     },
   },
 };
@@ -227,56 +228,56 @@ export const jobs = {
 /** "Built for how clinics work": six feature cards, each with a small mock-up. */
 export const platform = {
   eyebrow: {
-    label: "Platform",
+    label: "Servicios",
     icon: "M8.87 8.87h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z",
     tone: "violet" as const,
   },
-  title: "Built for how clinics work",
-  description: "Take everyday tasks off the front desk so your team can focus on the patients in front of them.",
+  title: "Seis líneas, un solo equipo",
+  description: "Soluciones estratégicas para que tu empresa opere con eficiencia fiscal y respaldo legal en cada país.",
   /** Card order = grid order (left to right, top to bottom). */
   cards: {
     records: {
-      title: "Fits right in",
-      description: "Syncs every booking and call note straight to your patient records.",
-      record: "Patient record",
-      doctor: { name: "Dr. Patel", time: "Tue 10:40 AM", avatar: "/images/home/avatar-doctor.png" },
-      notes: "Visit notes",
+      title: "Planificación fiscal internacional",
+      description: "Optimizamos tu carga tributaria dentro de la normativa vigente.",
+      record: "Ficha fiscal",
+      doctor: { name: "Equipo fiscal", time: "Revisión anual", avatar: "/images/home/avatar-doctor.png" },
+      notes: "Notas del caso",
     },
     language: {
-      title: "Speaks their language",
-      description: "A warm voice that switches language mid-call when the patient does.",
+      title: "Internacionalización empresarial",
+      description: "Expandimos tu negocio a nuevos mercados con estructura legal sólida.",
       code: "ES",
-      quote: "“Hola, ¿en qué le puedo ayudar hoy?”",
-      meta: "Spanish · detected automatically",
+      quote: "“¿En qué país quieres operar primero?”",
+      meta: "México · EE. UU. · España",
     },
     handoff: {
-      title: "Hands off gently",
-      description: "Billing, upset callers and medical questions go straight to your staff.",
-      person: { name: "Jess · Front desk", topic: "Billing question", avatar: "/images/home/avatar-jess.png" },
-      summary: "Summary passed along",
-      status: "Ringing",
+      title: "Constitución de sociedades",
+      description: "Constituimos en Estados Unidos y otras jurisdicciones, listo para operar.",
+      person: { name: "Equipo corporativo", topic: "Constitución en Delaware", avatar: "/images/home/avatar-jess.png" },
+      summary: "Expediente entregado",
+      status: "En curso",
     },
     log: {
-      title: "Every call on record",
-      description: "Listen back, read the transcript and search every call by patient.",
-      heading: "Today's calls",
+      title: "Estructuras corporativas y holdings",
+      description: "Diseñamos holdings y estructuras internacionales ordenadas y eficientes.",
+      heading: "Casos recientes",
       calls: [
-        { name: "Maya R.", topic: "Reschedule", status: "Booked", transferred: false, avatar: "/images/home/avatar-maya-small.png" },
-        { name: "Daniel K.", topic: "New patient", status: "Booked", transferred: false, avatar: "/images/home/avatar-daniel-small.png" },
-        { name: "Tom W.", topic: "Billing", status: "Transferred", transferred: true, avatar: "/images/home/avatar-tom.png" },
+        { name: "Holding MX–EE. UU.", topic: "Estructura", status: "Diseñado", transferred: false, avatar: "/images/home/avatar-maya-small.png" },
+        { name: "Operación ES", topic: "Expansión", status: "En curso", transferred: false, avatar: "/images/home/avatar-daniel-small.png" },
+        { name: "Reestructura fiscal", topic: "Revisión", status: "Derivado", transferred: true, avatar: "/images/home/avatar-tom.png" },
       ],
     },
     rules: {
-      title: "Follows your rules",
-      description: "Set hours and visit rules once. Cancelled slots fill from the waitlist.",
-      filled: "+1 slot filled",
-      doctor: { name: "Dr. Kim", time: "Fri 8:50 AM", avatar: "/images/home/avatar-doctor.png" },
+      title: "Estructuración patrimonial",
+      description: "Protegemos tu patrimonio con estructuras alineadas a tus objetivos.",
+      filled: "+1 estructura activa",
+      doctor: { name: "Cliente MX", time: "Patrimonio familiar", avatar: "/images/home/avatar-doctor.png" },
     },
     safety: {
-      title: "Safe by default",
-      description: "No medical advice. Urgent calls go straight to your nurse line or 911.",
-      quote: "“I've had chest pain since this morning”",
-      line: { name: "Nurse line", status: "Connected now" },
+      title: "Banca internacional",
+      description: "Te asesoramos para operar con banca internacional de forma eficiente.",
+      quote: "“Necesito abrir cuentas para mi holding”",
+      line: { name: "Equipo de banca", status: "Conectado ahora" },
     },
   },
 };
@@ -284,77 +285,77 @@ export const platform = {
 /** "Security": four steps (tabs) with a card each, then three numbers. */
 export const security = {
   eyebrow: {
-    label: "Security",
+    label: "Enfoque",
     icon: "M11.78 13.95l1.64 1.64 2.95-3.11M13.99 8.05l5.33 2.05v3.69c0 3.12-2.29 5.25-5.33 6.15-3.03-.9-5.33-3.03-5.33-6.15V10.1l5.33-2.05Z",
     tone: "white" as const,
   },
-  title: "Privacy built into every call.\n",
-  titleAccent: "Protected from ring to chart.",
-  tabsLabel: "How Halden protects patient data",
-  cta: { label: "Book a Demo", href: siteConfig.cta.href },
+  title: "Análisis integral en cada caso.\n",
+  titleAccent: "Cuatro miradas, una sola solución.",
+  tabsLabel: "Las cuatro áreas que analiza Salguero Law",
+  cta: { label: "Agendar consulta", href: siteConfig.cta.href },
   steps: [
     {
-      label: "Protect",
-      title: "Locked down from\nthe first ring",
-      description: "Calls, texts and records are encrypted while they move and while they rest. Patient data is never used to train AI models.",
+      label: "Jurídico",
+      title: "Respaldo legal\ndesde el inicio",
+      description: "Revisamos contratos, obligaciones y riesgos legales antes de constituir o reestructurar cualquier operación.",
       card: {
-        title: "Encrypted",
+        title: "Revisión jurídica",
         number: "",
         rows: [
-          { label: "Call recording · Maya", status: "Locked", blocked: false },
-          { label: "Insurance details", status: "Locked", blocked: false },
-          { label: "Visit notes", status: "Locked", blocked: false },
+          { label: "Contratos y estatutos", status: "Revisado", blocked: false },
+          { label: "Obligaciones por país", status: "Revisado", blocked: false },
+          { label: "Riesgos legales", status: "Mapeados", blocked: false },
         ],
       },
     },
     {
-      label: "Limit",
-      title: "Only the right people\nsee it",
-      description: "Front desk, nurses and billing each see only what their job needs. Every login uses SSO and two-factor.",
+      label: "Fiscal",
+      title: "Carga tributaria\nbajo control",
+      description: "Analizamos cómo impuestos y tratados afectan tu operación para diseñar una estructura fiscalmente eficiente.",
       card: {
-        title: "Access",
+        title: "Revisión fiscal",
         number: "02",
         rows: [
-          { label: "Front desk · Schedule", status: "Allowed", blocked: false },
-          { label: "Nurse · Visit notes", status: "Allowed", blocked: false },
-          { label: "Billing · Call audio", status: "Blocked", blocked: true },
+          { label: "México · Operación local", status: "Analizado", blocked: false },
+          { label: "EE. UU. · Estructura", status: "Analizado", blocked: false },
+          { label: "España · Expansión", status: "Pendiente", blocked: true },
         ],
       },
     },
     {
-      label: "Record",
-      title: "Every action leaves a\ntrail",
-      description: "Each call, booking and record view is logged with who, what and when, so you can answer any audit question in minutes.",
+      label: "Corporativo",
+      title: "La estructura\nque tu negocio necesita",
+      description: "Holdings, filiales y sociedades diseñadas según tus objetivos, socios y países de operación.",
       card: {
-        title: "Audit log",
+        title: "Estructura corporativa",
         number: "03",
         rows: [
-          { label: "09:41 · Booking created", status: "Logged", blocked: false },
-          { label: "09:43 · Notes viewed", status: "Logged", blocked: false },
-          { label: "09:52 · Data export", status: "Logged", blocked: false },
+          { label: "Holding internacional", status: "Diseñado", blocked: false },
+          { label: "Filiales por país", status: "Diseñado", blocked: false },
+          { label: "Gobierno corporativo", status: "Definido", blocked: false },
         ],
       },
     },
     {
-      label: "Review",
-      title: "Ready when\ncompliance asks",
-      description: "Export audit trails, access reports and your signed BAA any time. We renew our SOC 2 Type II audit every year.",
+      label: "Patrimonial",
+      title: "Tu patrimonio,\nprotegido",
+      description: "Estructuramos activos y operaciones para proteger el patrimonio personal y familiar de forma ordenada.",
       card: {
-        title: "Compliance",
+        title: "Protección patrimonial",
         number: "04",
         rows: [
-          { label: "SOC 2 Type II report", status: "Current", blocked: false },
-          { label: "Signed BAA", status: "On file", blocked: false },
-          { label: "Access review · Q4", status: "Ready", blocked: false },
+          { label: "Activos personales", status: "Protegidos", blocked: false },
+          { label: "Patrimonio familiar", status: "Estructurado", blocked: false },
+          { label: "Plan de continuidad", status: "Listo", blocked: false },
         ],
       },
     },
   ],
-  statsLabel: "Private by default. Ready for your compliance team.",
+  statsLabel: "Confidencialidad y cumplimiento en cada etapa.",
   stats: [
-    { value: "0", label: "Patient records used\nto train AI", count: false },
-    { value: "100%", label: "Of calls encrypted\nand logged", count: true },
-    { value: "BAA", label: "Signed with every clinic\nbefore go-live", count: false },
+    { value: "4", label: "Áreas analizadas\nen cada caso", count: true },
+    { value: "100%", label: "De los casos con\ndiagnóstico previo", count: false },
+    { value: "MX·US·ES", label: "Países de operación\ncubiertos", count: false },
   ],
 };
 
@@ -362,34 +363,34 @@ export const security = {
 export const faq: FaqContent = {
   heading: {
     eyebrow: { label: "FAQ", icon: eyebrowIcons.question, tone: "lime" },
-    title: "Frequently asked\n",
-    titleMuted: "questions",
-    description: "Straight answers about setup, safety and how Halden works with your team.",
+    title: "Preguntas\n",
+    titleMuted: "frecuentes",
+    description: "Respuestas directas sobre nuestros servicios, el método y el programa de Partners.",
   },
   items: [
     {
-      question: "Will patients know they're talking to AI?",
-      answer: "Yes. Halden says it's the clinic's virtual assistant, and patients can ask for a person at any time.",
+      question: "¿En qué países operan?",
+      answer: "Tenemos presencia en Estados Unidos y operamos en México, Estados Unidos y España, además de constituir sociedades en otras jurisdicciones según el caso.",
     },
     {
-      question: "Does Halden give medical advice?",
-      answer: "No. Halden never gives medical advice. Urgent calls go straight to your nurse line or 911.",
+      question: "¿Solo constituyen sociedades?",
+      answer: "No. Analizamos integralmente la situación jurídica, fiscal, corporativa y patrimonial de cada cliente para diseñar soluciones personalizadas y eficientes.",
     },
     {
-      question: "Which systems does it work with?",
-      answer: "Halden syncs every booking and call note straight to your patient records, so your schedule and charts stay up to date.",
+      question: "¿Qué servicios ofrecen exactamente?",
+      answer: "Planificación fiscal internacional, internacionalización empresarial, constitución de sociedades, estructuras corporativas y holdings, estructuración patrimonial y banca internacional.",
     },
     {
-      question: "Is it HIPAA compliant?",
-      answer: "Calls, texts and records are encrypted while they move and while they rest, and a BAA is signed with every clinic before go-live.",
+      question: "¿Cómo protegen la información de mi caso?",
+      answer: "Cada caso se maneja con confidencialidad. Analizamos tu información de forma integral antes de proponer cualquier estructura.",
     },
     {
-      question: "How long does setup take?",
-      answer: "Most clinics start with one job, like answering calls, and turn on more when they're ready.",
+      question: "¿Cómo empiezo?",
+      answer: "Agenda una consulta: revisamos tu situación actual y definimos el siguiente paso, ya sea una sola línea de servicio o la estructura completa.",
     },
     {
-      question: "What if Halden can't help a caller?",
-      answer: "Billing questions, upset callers and medical questions go straight to your staff, and patients can ask for a person at any time.",
+      question: "¿Qué es el Referral Partner Program?",
+      answer: "Puedes ofrecer nuestros servicios a tus clientes o contactos y recibir una comisión del 5 % por cada servicio efectivamente contratado y pagado. Nosotros nos encargamos de todo lo demás.",
     },
   ],
 };

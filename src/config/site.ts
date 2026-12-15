@@ -1,7 +1,7 @@
 /**
  * Site-wide settings.
  * ------------------------------------------------------------
- * Edit this file to rebrand the template: name, URL, navigation,
+ * Edit this file to rebrand the site: name, URL, navigation,
  * footer links, social profiles and the main call to action.
  * Page text lives in src/config/pages/*.ts.
  */
@@ -14,103 +14,103 @@ export type NavLink = {
 export type FooterColumn = { title: string; links: NavLink[] };
 
 const year = new Date().getFullYear();
-const name = "Halden";
-const legalName = "Halden Health, Inc.";
+const name = "Salguero Law";
+const legalName = "Salguero Law LLC";
 
 export const siteConfig = {
   name,
   legalName,
   /** Public URL – set `site` in astro.config.mjs (or the SITE_URL env var). */
-  url: (import.meta.env.SITE ?? "https://example.com").replace(/\/$/, ""),
+  url: (import.meta.env.SITE ?? "https://www.salguerolaw.com").replace(/\/$/, ""),
   /** Default title for the home page and pages without their own title. */
-  title: "Halden – AI front desk for clinics",
+  title: "Salguero Law — Fiscalidad, estructuración y expansión internacional",
   description:
-    "Halden is an AI front desk for clinics: it answers, triages and books every patient call, text and web chat, then writes it straight into your clinic's systems.",
-  email: "hello@example.com",
-  locale: "en_US",
+    "Firma con presencia en Estados Unidos que asesora a empresarios, inversionistas y profesionales en planificación fiscal internacional, constitución de sociedades, estructuras corporativas y banca internacional.",
+  email: "contacto@salguerolaw.com",
+  locale: "es_US",
 
   /** Main call to action, used in the header and mobile menu. */
-  cta: { label: "Book a demo", href: "/book-a-demo" },
+  cta: { label: "Agendar consulta", href: "/consulta" },
 
-  /** "Live Demo" buttons (hero, about, closing CTA band). An external link opens in a new tab. */
-  liveDemo: { label: "Live Demo", href: "https://halden-web-dashboard.vercel.app/" },
+  /** Secondary call to action (hero, about, closing CTA band). */
+  liveDemo: { label: "Programa de Partners", href: "/partners" },
 
   nav: {
     /** Header links. */
     main: [
-      { label: "Platform", href: "/platform" },
-      { label: "Security", href: "/security" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "About", href: "/about" },
-      { label: "Blog", href: "/blog" },
+      { label: "Servicios", href: "/servicios" },
+      { label: "Enfoque", href: "/enfoque" },
+      { label: "Partners", href: "/partners" },
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Perspectivas", href: "/blog" },
     ],
-    /** Links in the "Pages" dropdown – every page in the template. */
+    /** Links in the "Páginas" dropdown – every page of the site. */
     pages: [
-      { label: "Home", href: "/" },
-      { label: "Platform", href: "/platform" },
-      { label: "Security", href: "/security" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "About", href: "/about" },
-      { label: "Blog", href: "/blog" },
-      { label: "Blog post", href: "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings" },
-      { label: "Book a demo", href: "/book-a-demo" },
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms of Service", href: "/terms-of-service" },
+      { label: "Inicio", href: "/" },
+      { label: "Servicios", href: "/servicios" },
+      { label: "Enfoque", href: "/enfoque" },
+      { label: "Partners", href: "/partners" },
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Perspectivas", href: "/blog" },
+      { label: "Artículo destacado", href: "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings" },
+      { label: "Agendar consulta", href: "/consulta" },
+      { label: "Política de privacidad", href: "/privacy-policy" },
+      { label: "Términos de servicio", href: "/terms-of-service" },
       { label: "404", href: "/404" },
     ],
     /** Label of the dropdown button in the header. */
-    pagesLabel: "Pages",
+    pagesLabel: "Páginas",
   },
 
   footer: {
     columns: [
       {
-        title: "Product",
+        title: "Servicios",
         links: [
-          { label: "Platform", href: "/platform" },
-          { label: "Security", href: "/security" },
-          { label: "Pricing", href: "/pricing" },
-          { label: "Integrations", href: "/platform#integrations" },
+          { label: "Planificación fiscal", href: "/servicios" },
+          { label: "Internacionalización", href: "/servicios" },
+          { label: "Constitución de sociedades", href: "/servicios" },
+          { label: "Holdings y estructuras", href: "/servicios" },
+          { label: "Banca internacional", href: "/servicios" },
         ],
       },
       {
-        title: "Company",
+        title: "Firma",
         links: [
-          { label: "About", href: "/about" },
-          { label: "Blog", href: "/blog" },
-          { label: "How it works", href: "/platform" },
-          { label: "Contact", href: "/book-a-demo" },
+          { label: "Nosotros", href: "/nosotros" },
+          { label: "Enfoque", href: "/enfoque" },
+          { label: "Proceso de trabajo", href: "/servicios#proceso" },
+          { label: "Agendar consulta", href: "/consulta" },
         ],
       },
       {
-        title: "Compliance",
+        title: "Partners",
         links: [
-          { label: "Trust Center", href: "/security" },
-          { label: "HIPAA", href: "/security#compliance" },
-          { label: "BAA", href: "/security#compliance" },
-          { label: "SOC 2", href: "/security#standards" },
+          { label: "Referral Partner Program", href: "/partners" },
+          { label: "Cómo funciona", href: "/partners" },
+          { label: "Comisión del 5 %", href: "/partners" },
+          { label: "Aplicar al programa", href: "/consulta" },
         ],
       },
       {
-        title: "Support",
+        title: "Recursos",
         links: [
-          { label: "Help Centre", href: "mailto:hello@example.com" },
-          { label: "System Status", href: "/security" },
-          { label: "Book a demo", href: "/book-a-demo" },
+          { label: "Perspectivas", href: "/blog" },
+          { label: "Jurisdicciones", href: "/servicios#jurisdicciones" },
+          { label: "Preguntas frecuentes", href: "/servicios" },
+          { label: "Contacto", href: "/consulta" },
         ],
       },
       {
         title: "Legal",
         links: [
-          { label: "Privacy Policy", href: "/privacy-policy" },
-          { label: "Terms of Service", href: "/terms-of-service" },
-          { label: "Accessibility", href: "/privacy-policy#your-rights-and-choices" },
+          { label: "Política de privacidad", href: "/privacy-policy" },
+          { label: "Términos de servicio", href: "/terms-of-service" },
+          { label: "Tus derechos y opciones", href: "/privacy-policy#your-rights-and-choices" },
         ],
       },
     ] satisfies FooterColumn[],
     copyright: `© ${year} ${legalName}`,
-    /** Template credit in the footer. Remove it or point it at your own studio. */
-    credit: { label: "Template by Wavespace →", href: "https://www.wavespace.agency" },
   },
 
   socials: [

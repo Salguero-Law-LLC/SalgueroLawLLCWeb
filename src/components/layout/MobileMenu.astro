@@ -21,7 +21,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   data-menu-toggle
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Open menu"
+  aria-label="Abrir menú"
   class="group relative -mr-1.5 flex size-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-sky-tint lg:hidden"
 >
   <span class={cn(bar, "top-[17px] group-aria-expanded:top-[21px] group-aria-expanded:rotate-45")}></span>
@@ -38,7 +38,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   inert
 >
   <div class="overflow-hidden">
-    <nav aria-label="Mobile" class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6">
+    <nav aria-label="Móvil" class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6">
       <ul class="flex flex-col">
         {
           links.map((link) => (
@@ -125,7 +125,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
       if (next === open) return;
       open = next;
       toggle!.setAttribute("aria-expanded", String(open));
-      toggle!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle!.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
       panel!.toggleAttribute("data-open", open);
       panel!.inert = !open;
       document.documentElement.classList.toggle("menu-open", open);

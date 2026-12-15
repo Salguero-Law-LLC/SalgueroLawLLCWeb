@@ -4,15 +4,15 @@ import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { press } from "@/config/pages/about";
+import { press } from "@/config/pages/nosotros";
 import { formatDate, getPosts } from "@/lib/content";
 
 /**
  * "Halden in the news" (Figma "Press", 1440×969): the newest blog posts, three per page,
  * with round page buttons (shown when there is more than one page and JavaScript runs).
  * Motion (Framer): heading and card titles pop in letter by letter. Page change: the old cards fade
- * out, the new ones rise in one after another and the blue page marker slides to the new number.
- * Hover: the card lifts, the photo zooms and the title turns blue.
+ * out, the new ones rise in one after another and the gold page marker slides to the new number.
+ * Hover: the card lifts, the photo zooms and the title turns gold.
  */
 const posts = (await getPosts()).slice(0, press.perPage * press.maxPages);
 const pages = Array.from({ length: Math.ceil(posts.length / press.perPage) }, (_, p) => posts.slice(p * press.perPage, (p + 1) * press.perPage));
@@ -59,7 +59,7 @@ const initials = (name: string) =>
                     {post.data.author.avatar ? (
                       <Image src={post.data.author.avatar} alt="" width={48} height={48} class="size-6 rounded-full object-cover" />
                     ) : (
-                      <span class="flex size-6 items-center justify-center rounded-full bg-[#c8defb] text-[10px] font-medium text-ink-2" aria-hidden="true">
+                      <span class="flex size-6 items-center justify-center rounded-full bg-[#d6d7ea] text-[10px] font-medium text-ink-2" aria-hidden="true">
                         {initials(post.data.author.name)}
                       </span>
                     )}

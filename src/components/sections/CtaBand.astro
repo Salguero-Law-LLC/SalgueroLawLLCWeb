@@ -9,7 +9,7 @@ import { isExternal } from "@/lib/utils";
 
 /**
  * Closing call to action above the footer (Figma "Frame 10/11", 1440×660).
- * Dark photo with blue / violet / teal glows. Text lives in src/config/pages/shared.ts.
+ * Dark photo with gold / navy glows. Text lives in src/config/pages/shared.ts.
  */
 const c = ctaBand;
 ---
@@ -19,11 +19,11 @@ const c = ctaBand;
   <div
     class="absolute inset-0 -z-10"
     style="background:
-      radial-gradient(60% 70% at 85% 15%, rgb(44 103 246 / .55), rgb(44 103 246 / .2) 50%, transparent),
-      radial-gradient(50% 60% at 80% 95%, rgb(118 93 246 / .45), rgb(118 93 246 / .15) 50%, transparent),
-      radial-gradient(45% 55% at 10% 95%, rgb(87 191 179 / .35), rgb(87 191 179 / .1) 55%, transparent),
-      radial-gradient(50% 60% at 15% 20%, rgb(5 16 30 / .5), rgb(5 16 30 / .2) 60%, transparent),
-      linear-gradient(180deg, rgb(12 26 47 / .55), rgb(12 26 47 / .35) 50%, rgb(5 16 30 / .6))"
+      radial-gradient(60% 70% at 85% 15%, rgb(229 202 118 / .38), rgb(229 202 118 / .14) 50%, transparent),
+      radial-gradient(50% 60% at 80% 95%, rgb(39 40 88 / .55), rgb(39 40 88 / .18) 50%, transparent),
+      radial-gradient(45% 55% at 10% 95%, rgb(229 202 118 / .32), rgb(229 202 118 / .1) 55%, transparent),
+      radial-gradient(50% 60% at 15% 20%, rgb(9 10 24 / .5), rgb(9 10 24 / .2) 60%, transparent),
+      linear-gradient(180deg, rgb(14 15 32 / .55), rgb(14 15 32 / .35) 50%, rgb(9 10 24 / .6))"
     aria-hidden="true"
   >
   </div>
@@ -33,7 +33,7 @@ const c = ctaBand;
     <h2 class="mt-4 text-h1 font-medium whitespace-pre-line text-balance text-canvas">{c.title}</h2>
     <p class="mt-4 max-w-[460px] text-lead text-canvas">{c.description}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <Button href={c.primary.href} size="xl" class="rounded-[22px] shadow-[0_0_24px_0_rgb(44_103_246/0.55)]">{c.primary.label}</Button>
+      <Button href={c.primary.href} size="xl" class="rounded-[22px] shadow-[0_0_24px_0_rgb(39_40_88/0.55)]">{c.primary.label}</Button>
       <Button href={c.secondary.href} {...(isExternal(c.secondary.href) ? { target: "_blank", rel: "noopener" } : {})} variant="glass" size="xl" class="rounded-[22px] border-white/55 bg-white/8">
         <PlayIcon />
         {c.secondary.label}

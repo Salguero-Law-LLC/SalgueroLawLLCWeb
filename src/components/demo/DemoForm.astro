@@ -1,15 +1,15 @@
 ---
-import { bookDemo } from "@/config/pages/book-a-demo";
+import { consultation } from "@/config/pages/consulta";
 import { buttonClasses } from "@/lib/button";
 import { cn } from "@/lib/utils";
 
 /**
- * "Book your demo" form. Labels, browser-side validation with inline errors
+ * "Agenda tu consulta" form. Labels, browser-side validation with inline errors
  * and a success message. Nothing is sent yet – hook it up to your CRM or form
  * service in the script below (see TODO).
  */
-const f = bookDemo.form;
-const { name, email, clinic, phone, locations, message } = f.fields;
+const f = consultation.form;
+const { name, email, company, phone, locations, message } = f.fields;
 
 const input =
   "w-full rounded-[10px] border border-line bg-surface px-[18px] text-base leading-[26px] text-ink placeholder:text-muted transition-[border-color,box-shadow] hover:border-ink/25 demo-input focus:border-brand focus:outline-none aria-invalid:border-[#b42318] aria-invalid:ring-[#b42318]/10";
@@ -19,7 +19,7 @@ const errorClass = "demo-error text-[13px] leading-[17px] text-[#b42318] empty:h
 const textFields = [
   { id: "name", type: "text", autocomplete: "name", ...name },
   { id: "email", type: "email", autocomplete: "email", ...email },
-  { id: "clinic", type: "text", autocomplete: "organization", ...clinic },
+  { id: "company", type: "text", autocomplete: "organization", ...company },
   { id: "phone", type: "tel", autocomplete: "tel", ...phone },
 ] as const;
 ---
@@ -83,7 +83,7 @@ const textFields = [
     </div>
 
     <div>
-      <button type="submit" class="inline-flex min-h-[52px] items-center justify-center rounded-button bg-brand px-[17px] text-base leading-6 font-medium text-canvas transition-[background-color,box-shadow,scale] duration-[250ms,300ms,450ms] ease-[ease,ease,cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.02] hover:bg-brand-hover active:scale-[0.97] motion-reduce:hover:scale-100 disabled:opacity-80" data-sending-label={f.sending}>
+      <button type="submit" class="inline-flex min-h-[52px] items-center justify-center rounded-button bg-brand px-[17px] text-base leading-6 font-medium text-ink-2 transition-[background-color,box-shadow,scale] duration-[250ms,300ms,450ms] ease-[ease,ease,cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.02] hover:bg-brand-hover active:scale-[0.97] motion-reduce:hover:scale-100 disabled:opacity-80" data-sending-label={f.sending}>
         <span class="demo-spinner" aria-hidden="true"></span>
         <span data-submit-label>{f.submit}</span>
       </button>
@@ -106,16 +106,16 @@ const textFields = [
 </div>
 
 <style>
-  /* Focus: the border turns brand blue and a soft ring grows out with a little spring; the label follows. */
+  /* Focus: the border turns brand gold and a soft ring grows out with a little spring; the label follows. */
   .demo-input {
-    box-shadow: 0 0 0 0 rgb(44 103 246 / 0);
+    box-shadow: 0 0 0 0 rgb(39 40 88 / 0);
     transition:
       border-color 0.25s ease,
       box-shadow 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
       background-color 0.25s ease;
   }
   .demo-input:focus {
-    box-shadow: 0 0 0 4px rgb(44 103 246 / 0.14);
+    box-shadow: 0 0 0 4px rgb(39 40 88 / 0.14);
   }
   .demo-input[aria-invalid="true"] {
     box-shadow: 0 0 0 3px rgb(180 35 24 / 0.1);
@@ -129,7 +129,7 @@ const textFields = [
       translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .demo-field:focus-within .demo-label {
-    color: var(--brand);
+    color: var(--brand-text);
     translate: 2px 0;
   }
   .demo-field:has([aria-invalid="true"]) .demo-label {
@@ -142,7 +142,7 @@ const textFields = [
   }
   .demo-field:focus-within .demo-chevron {
     rotate: 180deg;
-    color: var(--brand);
+    color: var(--brand-text);
   }
   .demo-error:not(:empty) {
     animation: demo-error-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -323,7 +323,7 @@ const textFields = [
       submitLabel.textContent = submit.dataset.sendingLabel ?? "";
 
       // TODO: send the request to your CRM or form service, e.g.
-      // await fetch("https://example.com/api/demo-requests", { method: "POST", body: new FormData(form) });
+      // await fetch("https://www.salguerolaw.com/api/consultas", { method: "POST", body: new FormData(form) });
       const data = Object.fromEntries(new FormData(form));
       void data;
       // Demo only: a short pause so the "sending" state is visible. Remove it once the real request is in.

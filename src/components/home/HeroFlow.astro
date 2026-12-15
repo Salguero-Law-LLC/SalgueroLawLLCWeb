@@ -24,33 +24,33 @@ const outDelay = [0.98, 1.06, 1.14].map(at);
 const inPaths = ["M200 66C232.727 66 203.273 115 236 115", "M200 114C232.727 114 203.273 115 236 115", "M200 162C232.727 162 203.273 115 236 115"];
 const outPaths = ["M996 115C1041 115 1023 66 1068 66", "M996 115C1041 115 1023 114 1068 114", "M996 115C1041 115 1023 162 1068 162"];
 const pulses: [string, string, number, number][] = [
-  ...inPaths.map((d, i): [string, string, number, number] => [d, "#7bb0ff", i * 140, 520]),
-  ["M456 115H506", "#ffffff", 1100, 380],
-  ["M726 115H776", "#ffffff", 1700, 380],
-  ...outPaths.map((d, i): [string, string, number, number] => [d, "#c4f08a", 2300 + i * 120, 620]),
+  ...inPaths.map((d, i): [string, string, number, number] => [d, "#e5ca76", i * 140, 520]),
+  ["M456 115H506", "#e5ca76", 1100, 380],
+  ["M726 115H776", "#e5ca76", 1700, 380],
+  ...outPaths.map((d, i): [string, string, number, number] => [d, "#e5ca76", 2300 + i * 120, 620]),
 ];
 ---
 
 <div class="hero-flow relative mt-[calc(132px*var(--flow-s))] hidden h-[calc(390px*var(--flow-s))] lg:block" role="img" aria-label={f.label} data-hero-flow>
   <div class="absolute top-0 left-0 h-[390px] w-[1248px] origin-top-left scale-(--flow-s)" aria-hidden="true">
     <svg class="flow-in absolute inset-0" style={`--d:${at(0.5)}`} width="1248" height="390" viewBox="0 0 1248 390" fill="none" data-kind="fade">
-      <g stroke="#64A0F8" stroke-width="1.4">
+      <g stroke="#e5ca76" stroke-width="1.4">
         <path d="M200 66C232.727 66 203.273 115 236 115" />
         <path d="M200 114C232.727 114 203.273 115 236 115" />
         <path d="M200 162C232.727 162 203.273 115 236 115" />
       </g>
-      <path d="M456 115H506M726 115H776" stroke="#fff" stroke-opacity="0.35" stroke-width="1.2" />
-      <g stroke="#AADF6F" stroke-width="1.4">
+      <path d="M456 115H506M726 115H776" stroke="#e5ca76" stroke-opacity="0.35" stroke-width="1.2" />
+      <g stroke="#e5ca76" stroke-width="1.4">
         <path d="M996 115C1041 115 1023 66 1068 66" />
         <path d="M996 115C1041 115 1023 114 1068 114" />
         <path d="M996 115C1041 115 1023 162 1068 162" />
         <path d="M266 6v90" stroke-dasharray="2 4" stroke-dashoffset="-1" />
       </g>
-      <path d="M266 134v82" stroke="#6EDDC5" stroke-width="1.4" stroke-dasharray="1.95 3.9" />
+      <path d="M266 134v82" stroke="#e5ca76" stroke-width="1.4" stroke-dasharray="1.95 3.9" />
       <defs>
         <linearGradient id="flow-dot" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#7BAFF9" />
-          <stop offset="1" stop-color="#C8DEFB" />
+          <stop stop-color="#e5ca76" />
+          <stop offset="1" stop-color="#e5ca76" />
         </linearGradient>
       </defs>
       <circle cx="1068" cy="66" r="2.5" fill="url(#flow-dot)" />
@@ -60,12 +60,12 @@ const pulses: [string, string, number, number][] = [
 
     {pulses.map(([d, c, start, travel]) => <span class="flow-pulse" style={`offset-path:path("${d}");--c:${c}`} data-start={start} data-travel={travel} />)}
 
-    <p class="flow-in absolute top-0 left-[276px] text-xs leading-[16.8px] whitespace-pre-line text-mint" style={`--d:${at(1.05)};--from:translateY(6px)`} data-kind="tween">{f.note}</p>
+    <p class="flow-in absolute top-0 left-[276px] text-xs leading-[16.8px] whitespace-pre-line text-brand-on-dark" style={`--d:${at(1.05)};--from:translateY(6px)`} data-kind="tween">{f.note}</p>
 
     {
       f.inputs.map((item, i) => (
         <div class="flow-in flow-node absolute left-0 h-9 w-[200px]" style={`top:${rows[i]}px;--d:${inDelay[i]};--from:translateX(-16px)`}>
-          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#64A0F8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
+          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#e5ca76" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
           {item.label}
         </div>
       ))
@@ -74,9 +74,9 @@ const pulses: [string, string, number, number][] = [
     {
       f.steps.map((item, i) => (
         <div class="flow-in absolute top-24 h-[38px] w-[220px]" style={`left:${stepX[i]}px;--d:${stepDelay[i]};--from:scale(0.92)`} data-kind="pop">
-          {i > 0 && <span class="flow-flash" style="--c:#a28cf8" data-at={[0, 1480, 2080][i]} />}
+          {i > 0 && <span class="flow-flash" style="--c:#e5ca76" data-at={[0, 1480, 2080][i]} />}
           <div class:list={["flow-node size-full", i === 0 && "flow-node--active"]}>
-            <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke={i === 0 ? "#6EDDC5" : "#A28CF8"} stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
+            <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke={i === 0 ? "#e5ca76" : "#e5ca76"} stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
             {item.label}
           </div>
         </div>
@@ -86,8 +86,8 @@ const pulses: [string, string, number, number][] = [
     {
       f.outputs.map((item, i) => (
         <div class="flow-in flow-node absolute left-[1068px] h-9 w-[180px]" style={`top:${rows[i]}px;--d:${outDelay[i]};--from:translateX(16px)`}>
-          <span class="flow-flash" style="--c:#aadf6f;--inset:-1px" data-at={2920 + i * 120} />
-          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#AADF6F" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
+          <span class="flow-flash" style="--c:#e5ca76;--inset:-1px" data-at={2920 + i * 120} />
+          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#e5ca76" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
           {item.label}
         </div>
       ))
@@ -96,10 +96,10 @@ const pulses: [string, string, number, number][] = [
     <div class="flow-in flow-glass absolute top-[216px] left-[236px] w-[300px] rounded-xl px-4 pt-3.5 pb-3.5" style={`--d:${at(1.25)};--from:translateY(24px) scale(0.96)`} data-kind="card">
       <div class="flex items-center gap-2.5">
         <svg class="size-8 shrink-0 overflow-visible" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="16" fill="#2C67F6" />
-          <path d="M12.923 12.308v7.384M19.077 12.308v7.384M12.923 16h6.154" stroke="#fff" stroke-width="1.723" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="16" fill="#272856" />
+          <path d="M18.8 13.3C18.8 12.6 17.5 12.3 16 12.3C14.3 12.3 13.2 13.1 13.2 14.4C13.2 15.6 14.3 16.2 16 16.2C17.7 16.2 18.8 16.8 18.8 18C18.8 19.3 17.7 19.7 16 19.7C14.5 19.7 13.2 19.4 13.2 18.7" stroke="#fff" stroke-width="1.723" stroke-linecap="round" />
           <circle cx="28" cy="28" r="6" fill="#fff" />
-          <circle cx="28" cy="28" r="3" fill="#AADF6F" />
+          <circle cx="28" cy="28" r="3" fill="#e5ca76" />
         </svg>
         <div class="min-w-0 flex-1">
           <p class="text-[13px] leading-[17px] text-white">{f.call.name}</p>
@@ -107,7 +107,7 @@ const pulses: [string, string, number, number][] = [
         </div>
         <span class="flow-live font-mono text-[11px] leading-[14px] font-medium text-lime">{f.call.live}</span>
       </div>
-      <p class="flow-in mt-3 rounded-[12px_12px_12px_4px] bg-[#c6b9fa] px-[13px] py-[11px] text-sm leading-[19.6px] text-ink-2" style={`--d:${at(1.55)};--from:translateY(8px) scale(0.97)`} data-kind="pop">
+      <p class="flow-in mt-3 rounded-[12px_12px_12px_4px] bg-[#e5ca76] px-[13px] py-[11px] text-sm leading-[19.6px] text-ink-2" style={`--d:${at(1.55)};--from:translateY(8px) scale(0.97)`} data-kind="pop">
         {f.call.message}
       </p>
       <div class="mt-2 flex gap-1.5">
@@ -123,7 +123,7 @@ const pulses: [string, string, number, number][] = [
     {
       f.inputs.map((item, i) => (
         <div class="flow-in flow-node h-8 !gap-1.5 !px-2.5 !text-xs" style={`--d:${at(0.9 + i * 0.08)};--from:translateY(10px) scale(0.92)`} data-kind="pop">
-          <svg class="size-3 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#64A0F8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
+          <svg class="size-3 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#e5ca76" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
           {item.label}
         </div>
       ))
@@ -133,10 +133,10 @@ const pulses: [string, string, number, number][] = [
   <div class="flow-in flow-glass rounded-xl px-4 pt-3.5 pb-3.5" style={`--d:${at(1.25)};--from:translateY(24px) scale(0.96)`} data-kind="card">
       <div class="flex items-center gap-2.5">
         <svg class="size-8 shrink-0 overflow-visible" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="16" r="16" fill="#2C67F6" />
-          <path d="M12.923 12.308v7.384M19.077 12.308v7.384M12.923 16h6.154" stroke="#fff" stroke-width="1.723" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="16" fill="#272856" />
+          <path d="M18.8 13.3C18.8 12.6 17.5 12.3 16 12.3C14.3 12.3 13.2 13.1 13.2 14.4C13.2 15.6 14.3 16.2 16 16.2C17.7 16.2 18.8 16.8 18.8 18C18.8 19.3 17.7 19.7 16 19.7C14.5 19.7 13.2 19.4 13.2 18.7" stroke="#fff" stroke-width="1.723" stroke-linecap="round" />
           <circle cx="28" cy="28" r="6" fill="#fff" />
-          <circle cx="28" cy="28" r="3" fill="#AADF6F" />
+          <circle cx="28" cy="28" r="3" fill="#e5ca76" />
         </svg>
         <div class="min-w-0 flex-1">
           <p class="text-[13px] leading-[17px] text-white">{f.call.name}</p>
@@ -144,7 +144,7 @@ const pulses: [string, string, number, number][] = [
         </div>
         <span class="flow-live font-mono text-[11px] leading-[14px] font-medium text-lime">{f.call.live}</span>
       </div>
-      <p class="flow-in mt-3 rounded-[12px_12px_12px_4px] bg-[#c6b9fa] px-[13px] py-[11px] text-sm leading-[19.6px] text-ink-2" style={`--d:${at(1.55)};--from:translateY(8px) scale(0.97)`} data-kind="pop">
+      <p class="flow-in mt-3 rounded-[12px_12px_12px_4px] bg-[#e5ca76] px-[13px] py-[11px] text-sm leading-[19.6px] text-ink-2" style={`--d:${at(1.55)};--from:translateY(8px) scale(0.97)`} data-kind="pop">
         {f.call.message}
       </p>
       <div class="mt-2 flex gap-1.5">
@@ -166,16 +166,16 @@ const pulses: [string, string, number, number][] = [
   }
   .flow-node,
   .flow-glass {
-    background: rgb(255 255 255 / 0.1);
-    border: 1px solid rgb(255 255 255 / 0.28);
+    background: rgb(229 202 118 / 0.08);
+    border: 1px solid rgb(229 202 118 / 0.28);
     box-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.18);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
   .flow-node--active {
-    background: rgb(110 221 197 / 0.18);
-    border-color: #6eddc5;
-    box-shadow: 0 0 20px 0 rgb(110 221 197 / 0.5);
+    background: rgb(229 202 118 / 0.2);
+    border-color: #e5ca76;
+    box-shadow: 0 0 20px 0 rgb(229 202 118 / 0.5);
     backdrop-filter: none;
   }
 
@@ -267,16 +267,16 @@ const pulses: [string, string, number, number][] = [
     [data-play] .flow-node:hover,
     [data-play] .flow-glass:hover {
       translate: 0 -3px;
-      background-color: rgb(255 255 255 / 0.16);
-      border-color: rgb(255 255 255 / 0.55);
+      background-color: rgb(229 202 118 / 0.16);
+      border-color: rgb(229 202 118 / 0.6);
       box-shadow:
         0 14px 30px 0 rgb(0 0 0 / 0.28),
-        0 0 22px 0 rgb(100 160 248 / 0.4);
+        0 0 22px 0 rgb(229 202 118 / 0.4);
     }
     [data-play] .flow-node--active:hover {
-      background-color: rgb(110 221 197 / 0.26);
-      border-color: #8ff0db;
-      box-shadow: 0 0 30px 2px rgb(110 221 197 / 0.6);
+      background-color: rgb(229 202 118 / 0.3);
+      border-color: #e5ca76;
+      box-shadow: 0 0 30px 2px rgb(229 202 118 / 0.6);
     }
     .flow-in.flow-glass[data-kind="card"] {
       transition:

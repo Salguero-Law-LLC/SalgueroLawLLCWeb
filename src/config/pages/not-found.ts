@@ -5,12 +5,12 @@ import { siteConfig } from "@/config/site";
 
 export const notFound = {
   seo: {
-    title: "Page not found",
-    description: "The page you are looking for may have moved. Head back home or book a demo.",
+    title: "Página no encontrada",
+    description: "La página que buscas puede haberse movido. Vuelve al inicio o agenda una consulta.",
   },
   code: "404",
-  title: "This page missed its appointment",
-  description: "The link may be old or the page has moved. Halden still answers every call, though.",
-  primary: { label: "Back to home", href: "/" },
+  title: "Esta página no está en el mapa",
+  description: "El enlace puede ser antiguo o la página se movió. Nuestra firma sigue atendiendo clientes en México, Estados Unidos y España.",
+  primary: { label: "Volver al inicio", href: "/" },
   secondary: { label: siteConfig.cta.label, href: siteConfig.cta.href },
 };

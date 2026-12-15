@@ -1,11 +1,11 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { included } from "@/config/pages/pricing";
+import { included } from "@/config/pages/partners";
 
-/** Figma "Included" (1440×927, light blue): "Every plan includes" – eight white cards with an icon tile. */
+/** Figma "Included" (1440×927, light navy): "Every plan includes" – eight white cards with an icon tile. */
 const s = included;
-const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-tint", lime: "bg-lime-tint" } as const;
+const tiles = { sky: "bg-[#d6d7ea]", violet: "bg-violet-tint", mint: "bg-mint-tint", lime: "bg-lime-tint" } as const;
 ---
 
 <section class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title">
@@ -32,7 +32,7 @@ const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-ti
 </section>
 
 <style>
-  /* Hover: the card lifts with a soft blue shadow and its icon tile tilts. */
+  /* Hover: the card lifts with a soft navy shadow and its icon tile tilts. */
   .lift-card {
     transition:
       opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
@@ -48,7 +48,7 @@ const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-ti
   @media (hover: hover) {
     .lift-card:hover {
       translate: 0 -4px;
-      box-shadow: 0 2px 4px 0 rgb(12 40 90 / 0.04), 0 20px 44px -10px rgb(44 103 246 / 0.2);
+      box-shadow: 0 2px 4px 0 rgb(39 40 88 / 0.04), 0 20px 44px -10px rgb(39 40 88 / 0.2);
     }
     .lift-card:hover .inc-tile {
       rotate: -6deg;
