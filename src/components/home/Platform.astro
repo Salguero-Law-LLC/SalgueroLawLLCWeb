@@ -19,10 +19,10 @@ const cards = [
   { key: "safety", bg: "bg-canvas-2", ...c.safety },
 ];
 
-/** Logo mark with the pale navy dot, on a 28 grid. */
+/** Logo mark (ring + S), on a 28 grid. */
 const mark = {
   ring: "M26.385 14A12.385 12.385 0 1 1 1.615 14a12.385 12.385 0 0 1 24.77 0Z",
-  h: "M8.615 7.538v12.924M19.385 7.538v12.924M8.615 14h10.77",
+  s: "M19.121 9.367C19.121 8.148 17.170 7.538 14.000 7.538C10.708 7.538 8.513 8.879 8.513 11.074C8.513 13.147 10.586 14.122 14.000 14.122C17.414 14.122 19.487 15.097 19.487 17.170C19.487 19.365 17.292 20.462 14.000 20.462C10.830 20.462 8.879 19.852 8.879 18.633",
 };
 const badge = "flex shrink-0 items-center justify-center bg-[radial-gradient(circle,#fff_35%,#eee6cc)] shadow-[0_1px_2px_0_rgb(39_40_88/0.05),0_10px_28px_0_rgb(39_40_88/0.07)]";
 const chip = "rounded-panel bg-canvas";
@@ -62,7 +62,7 @@ const cal = [
                     ))}
                   </div>
                   <span class={`${badge} absolute top-[88px] left-[122px] size-[54px] rounded-panel`}>
-                    <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#d6d7ea" stroke="none" /></svg>
+                    <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.s} /></svg>
                   </span>
                   <div class="ml-[44px] flex flex-col gap-2.5">
                     <div class={`${chip} relative flex h-16 w-[200px] items-center gap-3 pr-[18px] pl-3 shadow-[0_1px_2px_0_rgb(39_40_88/0.05),0_10px_28px_0_rgb(39_40_88/0.07)]`}>
@@ -95,7 +95,7 @@ const cal = [
                     </span>
                     <span class="plat-dash w-[54px] text-[#272856]" />
                     <span class={`${badge} size-[104px] rounded-[24px]`}>
-                      <svg class="size-[54px]" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#d6d7ea" stroke="none" /></svg>
+                      <svg class="size-[54px]" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.s} /></svg>
                     </span>
                     <span class="plat-dash w-[54px] text-[#272856]" />
                     <span class="flex size-[52px] items-center justify-center rounded-full bg-brand text-[15px] leading-5 font-semibold text-ink-2">{c.language.code}</span>
@@ -112,7 +112,7 @@ const cal = [
                 <div class="flex w-[403px] flex-col items-center">
                   <div class="flex items-center gap-2.5">
                     <span class={`${badge} size-16 rounded-[24px]`}>
-                      <svg class="size-8" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#d6d7ea" stroke="none" /></svg>
+                      <svg class="size-8" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.s} /></svg>
                     </span>
                     <span class="plat-dash w-[22px] text-[#272856]" />
                     <div class={`${chip} flex h-16 w-[202px] items-center gap-3 pr-[18px] pl-3`}>
@@ -163,7 +163,7 @@ const cal = [
                     ))}
                   </div>
                   <span class={`${badge} absolute -top-[25.5px] left-[296px] size-14 rounded-panel`}>
-                    <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#d6d7ea" stroke="none" /></svg>
+                    <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.s} /></svg>
                   </span>
                 </div>
               )}
@@ -189,7 +189,7 @@ const cal = [
                   </div>
                   <span class="plat-dash w-3.5 text-[#c8cbd1]" />
                   <span class={`${badge} size-12 rounded-panel`}>
-                    <svg class="size-6" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#d6d7ea" stroke="none" /></svg>
+                    <svg class="size-6" viewBox="0 0 28 28" fill="none" stroke="#272856" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.s} /></svg>
                   </span>
                   <span class="plat-dash w-3.5 text-[#c8cbd1]" />
                   <div class={`${chip} relative flex h-16 w-[152px] items-center gap-3 pr-[18px] pl-3`}>
