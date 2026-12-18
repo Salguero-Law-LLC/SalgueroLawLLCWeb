@@ -1,5 +1,6 @@
 ---
 import { features, type FeatureArt } from "@/config/pages/servicios";
+import SFilled from "@/components/ui/SFilled.astro";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";
 import { mockShadow, mockTile } from "./mock";
@@ -78,9 +79,8 @@ const slotColor = { o: "bg-[#d6d7ea]", "-": "bg-[#d0d3d8]", x: "bg-[#f2e5b9]" } 
         <span class:list={["absolute top-[51px] left-[62px] w-[54px] border-t-[3px] border-[#272856]", dash]} />
         <div class:list={["absolute top-0 left-[126px] flex size-[104px] items-center justify-center rounded-[24px]", mockTile, mockShadow]} data-b="pop" style="--i:0">
           <svg class="size-[54px]" viewBox="0 0 54 54" fill="none">
-            <circle cx="27" cy="27.5" r="23.885" stroke="#272856" stroke-width="4.569" />
-            <path d="M16.615 15.039v24.923M37.385 15.039v24.923M16.615 27.5h20.77" stroke="#272856" stroke-width="4.569" stroke-linecap="round" />
-            <circle cx="37.4" cy="16.45" r="5.4" fill="#d6d7ea" />
+            <circle cx="27" cy="27.5" r="23.885" stroke="#e5ca76" stroke-width="4.569" />
+            <SFilled x={15.525} y={15.039} width={22.95} height={24.923} suffix="feature-language" />
           </svg>
         </div>
         <span class:list={["absolute top-[51px] left-[240px] w-[54px] border-t-[3px] border-[#272856]", dash]} />

@@ -11,14 +11,18 @@ import Platform from "@/components/home/Platform.astro";
 import Resolved from "@/components/home/Resolved.astro";
 import Results from "@/components/home/Results.astro";
 import Security from "@/components/home/Security.astro";
+import Integrations from "@/components/platform/Integrations.astro";
+import TrustedBy from "@/components/about/TrustedBy.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { faq } from "@/config/pages/home";
 ---
 
 <BaseLayout>
   <Hero />
+  <Integrations />
   <Resolved />
   <Results />
+  <TrustedBy />
   <HowItWorks />
   <Platform />
   <Security />

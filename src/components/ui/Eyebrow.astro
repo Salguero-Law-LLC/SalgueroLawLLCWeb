@@ -1,12 +1,14 @@
 ---
 import { cn } from "@/lib/utils";
+import { eyebrowIcons } from "@/config/pages/shared";
+import SFilled from "./SFilled.astro";
 
 export type EyebrowTone = "mint" | "lime" | "sky" | "violet" | "white";
 
 interface Props {
   /** Label text (shown uppercase in Geist Mono). */
   label: string;
-  /** SVG path data for the 28×28 icon tile (stroke icon, drawn on a 28px grid). Leave out for no tile. */
+  /** SVG path data for the 28×28 icon tile (stroke icon, drawn on a 28px grid). The brand "S" icon renders as the filled gold S artwork instead. Leave out for no tile. */
   icon?: string;
   tone?: EyebrowTone;
   /** "light" = white label for dark backgrounds. */
@@ -16,6 +18,8 @@ interface Props {
 
 /** Small label above section headings: coloured icon tile + mono uppercase text (Figma "Eyebrow"). */
 const { label, icon, tone = "mint", theme = "dark", class: className } = Astro.props;
+/** The brand S renders as the filled gold artwork (SFilled), sized up so its ribbons stay legible at 28px. */
+const isS = icon === eyebrowIcons.s;
 const tiles: Record<EyebrowTone, string> = {
   mint: "#a9abd6",
   lime: "#e5ca76",
@@ -38,7 +42,13 @@ const strokes: Record<EyebrowTone, string> = {
     icon && (
       <svg class="size-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <rect width="28" height="28" rx="8" fill={tiles[tone]} />
-        <path d={icon} stroke={strokes[tone]} stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />
+        {
+          isS ? (
+            <SFilled x={6.63} y={6} width={14.73} height={16} suffix="eyebrow" />
+          ) : (
+            <path d={icon} stroke={strokes[tone]} stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />
+          )
+        }
       </svg>
     )
   }

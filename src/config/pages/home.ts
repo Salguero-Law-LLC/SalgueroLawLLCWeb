@@ -113,16 +113,16 @@ export const results = {
     before: "“Con Salguero Law ",
     highlight: "analizamos todo antes de constituir",
     after: ": lo jurídico, lo fiscal, lo corporativo y lo patrimonial. Recién entonces diseñamos. Esa es la diferencia.”",
-    name: "Joan Salguero",
+    name: "Joann Salguero",
     role: "CEO y fundador de Salguero Law",
-    image: "/images/home/dr-lena-ortiz.png",
+    image: "/images/home/Joann-Salguero-Guerro.png",
     imageAlt: "Retrato de un cliente corporativo",
   },
   /** Numbers count up when they scroll into view (prefix and suffix are kept). */
   stats: [
     { value: "6", label: "Líneas de servicio\nespecializado", count: true },
     { value: "4", label: "Áreas analizadas\nen cada caso", count: true },
-    { value: "5 %", label: "Comisión del\nReferral Partner Program", count: true },
+    { value: "3", label: "Jurisdicciones\ncubiertas", count: true },
     { value: "360°", label: "Visión integral\nde tu operación", count: false },
   ],
 };
@@ -240,7 +240,7 @@ export const platform = {
       title: "Planificación fiscal internacional",
       description: "Optimizamos tu carga tributaria dentro de la normativa vigente.",
       record: "Ficha fiscal",
-      doctor: { name: "Equipo fiscal", time: "Revisión anual", avatar: "/images/home/avatar-doctor.png" },
+      doctor: { name: "Equipo fiscal", time: "Revisión anual", avatar: "/images/home/pexels-pavel-danilyuk-8112138.jpg" },
       notes: "Notas del caso",
     },
     language: {
@@ -253,7 +253,7 @@ export const platform = {
     handoff: {
       title: "Constitución de sociedades",
       description: "Constituimos en Estados Unidos y otras jurisdicciones, listo para operar.",
-      person: { name: "Equipo corporativo", topic: "Constitución en Delaware", avatar: "/images/home/avatar-jess.png" },
+      person: { name: "Equipo corporativo", topic: "Delaware", avatar: "/images/home/pexels-mart-production-7255424.jpg" },
       summary: "Expediente entregado",
       status: "En curso",
     },
@@ -271,7 +271,7 @@ export const platform = {
       title: "Estructuración patrimonial",
       description: "Protegemos tu patrimonio con estructuras alineadas a tus objetivos.",
       filled: "+1 estructura activa",
-      doctor: { name: "Cliente MX", time: "Patrimonio familiar", avatar: "/images/home/avatar-doctor.png" },
+      doctor: { name: "Cliente MX", time: "Patrimonio familiar", avatar: "/images/home/pexels-tima-miroshnichenko-7567302.jpg" },
     },
     safety: {
       title: "Banca internacional",

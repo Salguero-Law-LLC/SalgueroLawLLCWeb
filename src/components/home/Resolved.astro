@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { resolved as r } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
+import SFilled from "@/components/ui/SFilled.astro";
 
 /**
  * "98% of routine calls resolved" (Figma Section 295:15338, 1440×1015).
@@ -30,7 +31,7 @@ const m = (key: string) => JSON.stringify(motion[key]);
 const photo = "absolute overflow-hidden rounded-panel shadow-float";
 const card = "absolute rounded-chip px-3.5 py-3";
 const check = "M5.375 8.188 7.063 9.875l3.562-3.563";
-const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.923 4.308v7.384M11.077 4.308v7.384M4.923 8h6.154";
+const ring = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0Z";
 ---
 
 <section class="res relative" data-resolved aria-labelledby="resolved-title">
@@ -74,7 +75,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         <div class={`${card} w-[250px] bg-mint-tint`} style="left:1182.8px;top:360px" data-m={m("insurance")}>
           <div class="flex items-center justify-between gap-4">
             <span class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#272856" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#e5ca76" stroke-width="1.477" stroke-linecap="round"><path d={ring} /><SFilled x={4.6} y={4.308} width={6.799} height={7.384} suffix="resolved" /></svg>
               {r.insurance.title}
             </span>
             <span class="text-xs leading-4 text-body">{r.insurance.date}</span>
@@ -90,7 +91,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         </div>
         <div class={`${card} w-[250px] bg-lime-tint`} style="left:617.2px;top:707px" data-m={m("weekly")}>
           <p class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#272856" stroke-width="1.477" stroke-linecap="round"><path d={logo} /></svg>
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="#e5ca76" stroke-width="1.477" stroke-linecap="round"><path d={ring} /><SFilled x={4.6} y={4.308} width={6.799} height={7.384} suffix="resolved" /></svg>
             {r.weekly.title}
           </p>
           <ul class="mt-2.5 flex w-[220px] flex-col gap-1">

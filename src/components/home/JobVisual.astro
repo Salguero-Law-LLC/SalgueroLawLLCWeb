@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { jobs, type PillTone } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
+import SFilled from "@/components/ui/SFilled.astro";
 
 /**
  * The four "How it works" mock-ups (Figma "How it works / Job" variants), drawn at
@@ -34,8 +35,7 @@ const convPos = [
   [420, 152],
   [420, 262],
 ];
-const S =
-  "M35.808 19A16.808 16.808 0 1 1 2.192 19a16.808 16.808 0 0 1 33.616 0ZM25.370 13.237C25.370 11.720 22.943 10.961 19.000 10.961C14.905 10.961 12.175 12.630 12.175 15.360C12.175 17.938 14.753 19.152 19.000 19.152C23.247 19.152 25.825 20.365 25.825 22.943C25.825 25.673 23.095 27.039 19.000 27.039C15.057 27.039 12.630 26.280 12.630 24.763";
+const ring = "M35.808 19A16.808 16.808 0 1 1 2.192 19a16.808 16.808 0 0 1 33.616 0Z";
 const liveBars = [4, 9, 14, 8, 16, 11, 6];
 ---
 
@@ -113,11 +113,12 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
           class="size-[38px]"
           viewBox="0 0 38 38"
           fill="none"
-          stroke="#272856"
+          stroke="#e5ca76"
           stroke-width="2.338"
           stroke-linecap="round"
         >
-          <path d={S} />
+          <path d={ring} />
+          <SFilled x={11.598} y={10.961} width={14.805} height={16.078} suffix="jobvisual" />
         </svg>
       </div>
       <div

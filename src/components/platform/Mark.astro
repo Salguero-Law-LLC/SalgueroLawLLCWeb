@@ -1,16 +1,17 @@
 ---
 import { markPaths } from "./mock";
+import SFilled from "@/components/ui/SFilled.astro";
 
 interface Props {
   class?: string;
   /** Stroke width on the 24px grid. */
   stroke?: number;
 }
-/** Salguero "S" mark used inside the mockup tiles. Uses currentColor. */
+/** Salguero "S" mark used inside the mockup tiles: gold ring (#e5ca76) + filled gold S. */
 const { class: className = "size-6", stroke = 1.48 } = Astro.props;
 ---
 
 <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <path d={markPaths.circle} stroke="currentColor" stroke-width={stroke}></path>
-  <path d={markPaths.s} stroke="currentColor" stroke-width={stroke} stroke-linecap="round"></path>
+  <path d={markPaths.circle} stroke="#e5ca76" stroke-width={stroke}></path>
+  <SFilled x={7.325} y={6.923} width={9.35} height={10.154} suffix="mark" />
 </svg>
