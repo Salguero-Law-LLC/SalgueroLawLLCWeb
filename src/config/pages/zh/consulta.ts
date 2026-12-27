@@ -1,10 +1,9 @@
 /**
  * Consulta page content (route "/zh/consulta").
  * ------------------------------------------------------------
- * The form has no backend yet: it validates in the browser and shows a
- * success message. Connect it to your CRM or form service in
- * src/components/demo/DemoForm.astro (see the TODO there). Partner
- * applications (Referral Partner Program) arrive through this same form.
+ * The form validates in the browser and posts to /api/contacto
+ * (functions/api/contacto.ts), which emails the request through Resend.
+ * Partner applications (Referral Partner Program) arrive through the same form.
  */
 export const consultation = {
   seo: {
@@ -39,6 +38,7 @@ export const consultation = {
     submit: "提交申请",
     sending: "发送中…",
     errorSummary: "请检查标记的字段。",
+    submitError: "我们未能发送您的申请。请重试，或发送邮件至 contacto@salguerolaw.com。",
     success: {
       title: "感谢您——您的申请已收到",
       description: "我们将在一个工作日内与您联系，安排最适合您的通话时间。",

@@ -1,14 +1,15 @@
 ---
 import { getConsulta } from "@/config/pages";
 import { getLocale } from "@/i18n/config";
-const { consultation } = getConsulta(getLocale(Astro));
+const locale = getLocale(Astro);
+const { consultation } = getConsulta(locale);
 import { buttonClasses } from "@/lib/button";
 import { cn } from "@/lib/utils";
 
 /**
- * "Agenda tu consulta" form. Labels, browser-side validation with inline errors
- * and a success message. Nothing is sent yet – hook it up to your CRM or form
- * service in the script below (see TODO).
+ * "Agenda tu consulta" form. Labels, browser-side validation with inline errors,
+ * a success message and real submission: POSTs the fields to /api/contacto
+ * (functions/api/contacto.ts), which emails the request through Resend.
  */
 const f = consultation.form;
 const { name, email, company, phone, locations, message } = f.fields;
@@ -28,6 +29,11 @@ const textFields = [
 
 <div class="demo-card rounded-[28px] bg-surface p-6 sm:p-10 xl:w-[600px] xl:shrink-0" data-demo data-summary={f.errorSummary}>
   <form class="flex flex-col gap-6" novalidate data-demo-form>
+    <input type="hidden" name="locale" value={locale} />
+    <!-- Honeypot: hidden from people and assistive tech; bots that fill it are ignored. -->
+    <p class="hidden" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </p>
     <div class="flex flex-col gap-2">
       <h2 class="text-[28px] leading-9 font-medium tracking-[-0.015em] text-ink">{f.title}</h2>
       <p class="text-base leading-[21px] text-muted">{f.description}</p>
@@ -89,6 +95,7 @@ const textFields = [
         <span class="demo-spinner" aria-hidden="true"></span>
         <span data-submit-label>{f.submit}</span>
       </button>
+      <p class={`${errorClass} mt-3`} role="alert" data-demo-error data-error={f.submitError}></p>
     </div>
   </form>
 
@@ -283,7 +290,9 @@ const textFields = [
     const summary = root.querySelector<HTMLElement>("[data-demo-summary]")!;
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const submitLabel = submit.querySelector<HTMLElement>("[data-submit-label]")!;
-    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select"));
+    const submitError = root.querySelector<HTMLElement>("[data-demo-error]")!;
+    // Only the visible form controls take part in validation (not the hidden locale/honeypot).
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".demo-field input, .demo-field select"));
     let submitted = false;
 
     const validate = (field: HTMLInputElement | HTMLSelectElement) => {
@@ -319,21 +328,34 @@ const textFields = [
         return;
       }
       summary.textContent = "";
+      submitError.textContent = "";
       const label = submitLabel.textContent;
       submit.disabled = true;
       submit.setAttribute("data-sending", "");
       submitLabel.textContent = submit.dataset.sendingLabel ?? "";
 
-      // TODO: send the request to your CRM or form service, e.g.
-      // await fetch("https://www.salguerolaw.com/api/consultas", { method: "POST", body: new FormData(form) });
-      const data = Object.fromEntries(new FormData(form));
-      void data;
-      // Demo only: a short pause so the "sending" state is visible. Remove it once the real request is in.
-      await new Promise((resolve) => setTimeout(resolve, reduceMotion() ? 0 : 700));
+      let sent = false;
+      try {
+        const response = await fetch("/api/contacto", {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const payload = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+        sent = response.ok && payload?.ok === true;
+      } catch {
+        sent = false;
+      }
 
       submit.disabled = false;
       submit.removeAttribute("data-sending");
       submitLabel.textContent = label;
+
+      if (!sent) {
+        submitError.textContent = submitError.dataset.error ?? "";
+        return;
+      }
+
       morph(root, () => {
         form.hidden = true;
         success.hidden = false;
@@ -347,6 +369,7 @@ const textFields = [
     root.querySelector<HTMLButtonElement>("[data-demo-again]")!.addEventListener("click", () => {
       form.reset();
       submitted = false;
+      submitError.textContent = "";
       fields.forEach((field) => {
         field.removeAttribute("aria-invalid");
         const error = document.getElementById(`${field.id}-error`);
