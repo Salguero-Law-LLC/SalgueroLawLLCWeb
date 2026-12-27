@@ -1,7 +1,9 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { plans } from "@/config/pages/partners";
+import { getPartners } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { plans } = getPartners(getLocale(Astro));
 import { cn } from "@/lib/utils";
 
 /** Figma "Plans" (1440×1140): heading + three plan cards (the featured one is dark). Prices count up in view. */

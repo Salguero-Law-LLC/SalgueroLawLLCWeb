@@ -14,7 +14,7 @@ const { data } = Astro.props.post;
   <AuthorAvatar author={data.author} />
   <span class="font-medium text-ink">{data.author.name}</span>
   <span aria-hidden="true">·</span>
-  <time datetime={data.date}>{formatDate(data.date)}</time>
+  <time datetime={data.date}>{formatDate(data.date, data.lang)}</time>
   <span aria-hidden="true">·</span>
   <span>{data.readingTime}</span>
 </p>

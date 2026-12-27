@@ -2,7 +2,9 @@
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { values } from "@/config/pages/nosotros";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { values } = getNosotros(getLocale(Astro));
 
 /**
  * "Our values" (Figma "Our values", 1440×687): heading + four cards with an icon tile.

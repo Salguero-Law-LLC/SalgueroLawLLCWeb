@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import { resolved as r } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { resolved: r } = getHome(getLocale(Astro));
 import { getImage } from "@/lib/images";
 import SFilled from "@/components/ui/SFilled.astro";
 

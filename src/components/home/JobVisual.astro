@@ -1,6 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import { jobs, type PillTone } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+import type { PillTone } from "@/config/pages/types";
+const { jobs } = getHome(getLocale(Astro));
 import { getImage } from "@/lib/images";
 import SFilled from "@/components/ui/SFilled.astro";
 

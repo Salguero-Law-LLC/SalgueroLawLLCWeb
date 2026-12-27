@@ -2,7 +2,7 @@
  * Shared classes for the HTML product mockups on the Platform page
  * (floating cards, status pills, icon tiles). Values from the Figma / Framer mockups.
  */
-import type { Tone } from "@/config/pages/servicios";
+import type { Tone } from "@/config/pages/types";
 
 /** White floating card with a hairline border and soft shadow. */
 export const mockCard =

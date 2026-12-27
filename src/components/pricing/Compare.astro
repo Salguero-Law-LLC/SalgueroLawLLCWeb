@@ -1,7 +1,9 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { compare } from "@/config/pages/partners";
+import { getPartners } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { compare } = getPartners(getLocale(Astro));
 import { cn } from "@/lib/utils";
 
 /**

@@ -3,8 +3,11 @@ import "@/styles/global.css";
 import JsonLd from "@/components/JsonLd.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
-import Btnwhatsapp from "@/components/layout/whatsapp.astro"
-import { siteConfig } from "@/config/site";
+import Btnwhatsapp from "@/components/layout/whatsapp.astro";
+import { getLocale, localeMeta, locales, type Locale } from "@/i18n/config";
+import { getSite } from "@/i18n/site";
+import { getUi } from "@/i18n/ui";
+import { alternatesForPath, localePrefix } from "@/i18n/routing";
 import { absoluteUrl, defaultOgImage, pageTitle } from "@/lib/seo";
 // Preload the main text font so the first paint already uses Geist (no re-wrap when it loads).
 import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
@@ -18,13 +21,33 @@ interface Props {
   image?: string;
   /** Hide the page from search engines (e.g. 404). */
   noindex?: boolean;
+  /** Localized URLs of the same page in every language (defaults to the static route map). */
+  alternates?: Partial<Record<Locale, string>>;
+  /** Explicit locale (defaults to the locale of the current URL). */
+  locale?: Locale;
 }
 
-const { title, description = siteConfig.description, type = "website", image, noindex = false } = Astro.props;
+const { title, type = "website", image, noindex = false } = Astro.props;
+const locale = Astro.props.locale ?? getLocale(Astro);
+const siteConfig = getSite(locale);
+const ui = getUi(locale);
+const meta = localeMeta[locale];
+const description = Astro.props.description ?? siteConfig.description;
+const alternates = Astro.props.alternates ?? alternatesForPath(Astro.url.pathname);
 
-const fullTitle = pageTitle(title);
+const fullTitle = pageTitle(title, locale);
 const canonical = absoluteUrl(Astro.url.pathname);
 const ogImage = absoluteUrl(image ?? defaultOgImage.src);
+const rssHref = `${localePrefix(locale)}/rss.xml`;
+const prefix = localePrefix(locale);
+const homeUrl = `${siteConfig.url}${prefix || "/"}`;
+
+const altEntries = (Object.entries(alternates) as [Locale, string][]).filter(([code]) => locales.includes(code));
+const hreflang = altEntries.map(([code, path]) => ({
+  code: localeMeta[code].htmlLang,
+  ogLocale: localeMeta[code].ogLocale,
+  href: `${siteConfig.url}${path === "/" ? "/" : path}`,
+}));
 
 const orgId = `${siteConfig.url}/#organization`;
 const jsonLd = {
@@ -43,9 +66,10 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
-      url: siteConfig.url,
+      url: homeUrl,
       name: siteConfig.name,
       description: siteConfig.description,
+      inLanguage: meta.htmlLang,
       publisher: { "@id": orgId },
     },
   ],
@@ -53,7 +77,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="es" class="antialiased">
+<html lang={meta.htmlLang} class="antialiased">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,12 +87,19 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {
+      !noindex &&
+        hreflang.map((alt) => (
+          <link rel="alternate" hreflang={alt.code} href={alt.href} />
+        ))
+    }
+    {!noindex && alternates.es && <link rel="alternate" hreflang="x-default" href={`${siteConfig.url}${alternates.es === "/" ? "/" : alternates.es}`} />}
 
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} blog`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={ui.rssTitle} href={rssHref} />
     <meta name="theme-color" content="#fcfbf8" />
     <meta name="color-scheme" content="light" />
 
@@ -78,6 +109,7 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content={siteConfig.locale} />
+    {hreflang.filter((alt) => alt.code !== meta.htmlLang).map((alt) => <meta property="og:locale:alternate" content={alt.ogLocale} />)}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content={String(defaultOgImage.width)} />
     <meta property="og:image:height" content={String(defaultOgImage.height)} />
@@ -94,9 +126,9 @@ const jsonLd = {
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
     >
-      Saltar al contenido
+      {ui.skipToContent}
     </a>
-    <Header />
+    <Header alternates={alternates} />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
       <Btnwhatsapp />

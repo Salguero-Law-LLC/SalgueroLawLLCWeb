@@ -1,7 +1,9 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { included } from "@/config/pages/partners";
+import { getPartners } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { included } = getPartners(getLocale(Astro));
 
 /** Figma "Included" (1440×927, light navy): "Every plan includes" – eight white cards with an icon tile. */
 const s = included;

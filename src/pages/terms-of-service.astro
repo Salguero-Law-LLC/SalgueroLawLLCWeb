@@ -2,9 +2,8 @@
 import { getEntry } from "astro:content";
 import LegalPage from "@/components/legal/LegalPage.astro";
 
-/** Text: src/content/legal/terms.mdx */
-const entry = await getEntry("legal", "terms");
-if (!entry) throw new Error("Missing src/content/legal/terms.mdx");
+const entry = await getEntry("legal", "es/terms");
+if (!entry) throw new Error("Missing src/content/legal/es/terms.mdx");
 ---
 
 <LegalPage entry={entry} />

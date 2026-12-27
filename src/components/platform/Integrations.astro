@@ -1,6 +1,8 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { integrations } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { integrations } = getServicios(getLocale(Astro));
 
 /**
  * Integrations: heading + two endless rows of integration cards (first row scrolls left, second right),

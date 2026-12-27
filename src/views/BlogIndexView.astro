@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BlogHero from "@/components/blog/BlogHero.astro";
+import BlogPosts from "@/components/blog/BlogPosts.astro";
+import CtaBand from "@/components/sections/CtaBand.astro";
+import TextEffects from "@/components/ui/TextEffects.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { getBlog } from "@/config/pages";
+import { getLocale, localeMeta } from "@/i18n/config";
+import { postHref, routes } from "@/i18n/routing";
+import { getPosts, postSlug } from "@/lib/content";
+import { absoluteUrl } from "@/lib/seo";
+
+const locale = getLocale(Astro);
+const { blogPage } = getBlog(locale);
+const meta = localeMeta[locale];
+const posts = await getPosts(locale);
+// The two newest featured posts go in the hero (falls back to the two newest posts).
+const featured = posts.filter((p) => p.data.featured).slice(0, 2);
+const heroPosts = featured.length === 2 ? featured : posts.slice(0, 2);
+
+const blogLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: `${blogPage.seo.title} | Salguero Law`,
+  description: blogPage.seo.description,
+  url: absoluteUrl(routes.blog[locale]),
+  inLanguage: meta.htmlLang,
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    url: absoluteUrl(postHref(locale, postSlug(post))),
+    datePublished: post.data.date,
+    dateModified: post.data.updated ?? post.data.date,
+    author: { "@type": "Person", name: post.data.author.name },
+  })),
+};
+---
+
+<BaseLayout title={blogPage.seo.title} description={blogPage.seo.description}>
+  <JsonLd slot="head" data={blogLd} />
+  <BlogHero posts={heroPosts} />
+  <BlogPosts posts={posts} />
+  <CtaBand />
+  <TextEffects />
+</BaseLayout>

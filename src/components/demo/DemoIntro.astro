@@ -1,5 +1,7 @@
 ---
-import { consultation } from "@/config/pages/consulta";
+import { getConsulta } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { consultation } = getConsulta(getLocale(Astro));
 import CheckIcon from "./CheckIcon.astro";
 
 /** Left column: heading, benefits and the "Trusted by" clinic names. */

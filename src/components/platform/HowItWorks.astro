@@ -1,6 +1,8 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { howItWorks } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { howItWorks } = getServicios(getLocale(Astro));
 import JobAnswer from "./JobAnswer.astro";
 import JobFollowUp from "./JobFollowUp.astro";
 import JobSchedule from "./JobSchedule.astro";

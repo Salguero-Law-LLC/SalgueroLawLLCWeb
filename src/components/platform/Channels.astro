@@ -1,7 +1,10 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { channelIcons, channels } from "@/config/pages/servicios";
+import { channelIcons } from "@/config/pages/shared";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { channels } = getServicios(getLocale(Astro));
 
 /** Channels: "One agent, every channel" – four coloured cards with a navy icon tile (Figma 1440×804). */
 ---

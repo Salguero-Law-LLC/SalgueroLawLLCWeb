@@ -1,9 +1,20 @@
 ---
 import Button from "@/components/ui/Button.astro";
 import Logo from "@/components/ui/Logo.astro";
-import { siteConfig } from "@/config/site";
+import { getLocale, type Locale } from "@/i18n/config";
+import { getSite } from "@/i18n/site";
+import { getUi } from "@/i18n/ui";
 import { cn, isActivePath } from "@/lib/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 import MobileMenu from "./MobileMenu.astro";
+
+interface Props {
+  alternates?: Partial<Record<Locale, string>>;
+}
+const { alternates } = Astro.props;
+const locale = getLocale(Astro);
+const siteConfig = getSite(locale);
+const ui = getUi(locale);
 
 /**
  * Full-width sticky header (as on the Framer build): 72px on desktop, 64px on phones,
@@ -25,8 +36,21 @@ const link =
     <Logo />
 
     <!-- Desktop navigation (1024px and up), centred -->
-    <nav aria-label="Principal" class="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+    <nav aria-label={ui.navMain} class="absolute left-1/2 hidden -translate-x-1/2 lg:block">
       <ul class="flex items-center gap-1">
+        {
+          main.map((item) => (
+            <li>
+              <a href={item.href} class={cn(link, "group/nav")} aria-current={isActivePath(pathname, item.href) ? "page" : undefined}>
+                {item.label}
+                <span
+                  class="absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-current transition-transform duration-300 ease-out-expo group-hover/nav:scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
         <li class="relative" data-dropdown>
           <button type="button" class={cn(link, "gap-1.5 text-ink-2")} aria-expanded="false" aria-controls="pages-menu" data-dropdown-toggle>
             {pagesLabel}
@@ -37,7 +61,7 @@ const link =
           <div
             id="pages-menu"
             data-dropdown-panel
-            class="invisible absolute top-full left-1/2 mt-2 w-[440px] -translate-x-1/2 translate-y-2 scale-[0.98] rounded-panel border border-line bg-surface p-2 opacity-0 shadow-lift transition-[opacity,translate,scale,visibility] duration-300 ease-out-expo data-[open]:visible data-[open]:translate-y-0 data-[open]:scale-100 data-[open]:opacity-100"
+            class="invisible absolute top-full right-0 mt-2 w-[440px] translate-y-2 scale-[0.98] origin-top-right rounded-panel border border-line bg-surface p-2 opacity-0 shadow-lift transition-[opacity,translate,scale,visibility] duration-300 ease-out-expo data-[open]:visible data-[open]:translate-y-0 data-[open]:scale-100 data-[open]:opacity-100"
           >
             <ul class="grid grid-cols-2 gap-0.5">
               {
@@ -45,7 +69,7 @@ const link =
                   <li>
                     <a
                       href={page.href}
-                      aria-current={isActivePath(pathname, page.href) && page.href !== "/404" ? "page" : undefined}
+                      aria-current={isActivePath(pathname, page.href) ? "page" : undefined}
                       class="group/item flex min-h-11 items-center justify-between rounded-chip px-3 text-[15px] text-ink transition-colors duration-200 hover:bg-sky-tint aria-[current=page]:text-brand"
                     >
                       {page.label}
@@ -64,25 +88,13 @@ const link =
             </ul>
           </div>
         </li>
-        {
-          main.map((item) => (
-            <li>
-              <a href={item.href} class={cn(link, "group/nav")} aria-current={isActivePath(pathname, item.href) ? "page" : undefined}>
-                {item.label}
-                <span
-                  class="absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-current transition-transform duration-300 ease-out-expo group-hover/nav:scale-x-100"
-                  aria-hidden="true"
-                />
-              </a>
-            </li>
-          ))
-        }
       </ul>
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="hidden lg:block"><Button href={siteConfig.cta.href} variant="dark">{siteConfig.cta.label}</Button></div>
-      <MobileMenu />
+      <LanguageSwitcher alternates={alternates} class="hidden lg:block" />
+      <div class="hidden xl:block"><Button href={siteConfig.cta.href} variant="dark">{siteConfig.cta.label}</Button></div>
+      <MobileMenu alternates={alternates} />
     </div>
   </div>
 </header>
@@ -96,7 +108,7 @@ const link =
     const update = () => {
       ticking = false;
       const y = window.scrollY;
-      const busy = document.documentElement.classList.contains("menu-open") || header.querySelector("[data-dropdown-panel][data-open]") || header.contains(document.activeElement);
+      const busy = document.documentElement.classList.contains("menu-open") || header.querySelector("[data-dropdown-panel][data-open], [data-lang-panel][data-open]") || header.contains(document.activeElement);
       if (y <= header.offsetHeight || busy) header.removeAttribute("data-hidden");
       else if (y > last + 2) header.setAttribute("data-hidden", "");
       else if (y < last - 2) header.removeAttribute("data-hidden");

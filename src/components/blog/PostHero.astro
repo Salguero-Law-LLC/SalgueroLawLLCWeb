@@ -1,6 +1,8 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import { postPage } from "@/config/pages/blog";
+import { getBlog } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { postPage } = getBlog(getLocale(Astro));
 import type { Post } from "@/lib/content";
 
 interface Props {

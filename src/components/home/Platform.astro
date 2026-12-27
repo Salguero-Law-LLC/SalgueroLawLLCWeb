@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SFilled from "@/components/ui/SFilled.astro";
-import { platform as p } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { platform: p } = getHome(getLocale(Astro));
 import { getImage } from "@/lib/images";
 
 /**

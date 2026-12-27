@@ -2,7 +2,9 @@
 import Button from "@/components/ui/Button.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import SplitText from "./SplitText.astro";
-import { hero } from "@/config/pages/nosotros";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { hero } = getNosotros(getLocale(Astro));
 import { isExternal } from "@/lib/utils";
 
 const demoTarget = isExternal(hero.secondary.href) ? { target: "_blank", rel: "noopener" } : {};

@@ -28,7 +28,9 @@ function countUp(el: HTMLElement) {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
     const value = (end * eased).toFixed(decimals);
-    el.textContent = `${prefix}${digits.includes(",") ? Number(value).toLocaleString("en-US") : value}${suffix}`;
+    const lang = document.documentElement.lang;
+    const numberLocale = lang.startsWith("zh") ? "zh-CN" : lang.startsWith("en") ? "en-US" : "es-MX";
+    el.textContent = `${prefix}${digits.includes(",") ? Number(value).toLocaleString(numberLocale) : value}${suffix}`;
     if (t < 1) requestAnimationFrame(tick);
     else el.textContent = target;
   };

@@ -2,7 +2,9 @@
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { trustedBy } from "@/config/pages/nosotros";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { trustedBy } = getNosotros(getLocale(Astro));
 
 /**
  * "Trusted by clinic teams" (Figma "Trusted by", 1440×468): twelve coloured name tiles.

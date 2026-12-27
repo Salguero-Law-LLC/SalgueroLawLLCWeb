@@ -3,7 +3,9 @@ import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { story } from "@/config/pages/nosotros";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { story } = getNosotros(getLocale(Astro));
 import { getImage } from "@/lib/images";
 
 /**
@@ -30,7 +32,7 @@ const [wide, tall] = story.photos;
           alt={wide.alt}
           widths={[640, 960, 1280]}
           sizes="(min-width: 1440px) 1106px, (min-width: 640px) 77vw, 100vw"
-          class="story-photo-wide absolute inset-0 size-full object-cover"
+          class="absolute inset-0 size-full object-cover object-center"
           loading="lazy"
         />
       </div>
@@ -40,7 +42,7 @@ const [wide, tall] = story.photos;
           alt={tall.alt}
           widths={[400, 750]}
           sizes="(min-width: 1440px) 412px, (min-width: 640px) 33vw, 100vw"
-          class="absolute inset-0 size-full object-cover object-[50%_10%]"
+          class="absolute inset-0 size-full object-cover object-center"
           loading="lazy"
         />
       </div>
@@ -67,16 +69,6 @@ const [wide, tall] = story.photos;
         transition-duration: 0.7s;
         transition-delay: 0s;
       }
-    }
-  }
-  /* Figma crops the wide photo tighter (image 1106×829 placed at -143,-25 in an 820×460 frame). */
-  @media (min-width: 1024px) {
-    .story-photo-wide {
-      inset: -5.4% auto auto -17.4%;
-      width: 134.9%;
-      height: auto;
-      max-width: none;
-      aspect-ratio: 1106 / 829;
     }
   }
 </style>

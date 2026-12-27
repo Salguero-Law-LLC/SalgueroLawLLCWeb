@@ -1,5 +1,8 @@
 ---
-import { features, type FeatureArt } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+import type { FeatureArt } from "@/config/pages/types";
+const { features } = getServicios(getLocale(Astro));
 import SFilled from "@/components/ui/SFilled.astro";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";

@@ -1,6 +1,8 @@
 ---
 import Eyebrow from "@/components/ui/Eyebrow.astro";
-import { jobs as j } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { jobs: j } = getHome(getLocale(Astro));
 import JobVisual from "./JobVisual.astro";
 
 /**

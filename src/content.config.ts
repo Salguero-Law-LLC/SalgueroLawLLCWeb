@@ -14,6 +14,10 @@ const blog = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
   schema: ({ image }) =>
     z.object({
+      /** Language of this version. Entries live in src/content/blog/{es,en,zh}/. */
+      lang: z.enum(["es", "en", "zh-CN"]),
+      /** Same key across translations of the same article. */
+      translationKey: z.string(),
       title: z.string(),
       /** Short summary for cards, RSS and the meta description. */
       excerpt: z.string(),
@@ -24,6 +28,8 @@ const blog = defineCollection({
       /** Extra tags shown at the end of the post. */
       tags: z.array(z.string()).default([]),
       date: isoDate,
+      /** Last meaningful update – used for dateModified in the structured data. */
+      updated: isoDate.optional(),
       readingTime: z.string(),
       image: image(),
       imageAlt: z.string(),

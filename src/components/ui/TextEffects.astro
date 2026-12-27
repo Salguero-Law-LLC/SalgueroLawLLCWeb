@@ -66,6 +66,7 @@
     const step = mode === "chars" ? 0.03 : 0.025;
     const start = mode === "chars" ? 0.15 : 0.3;
     const keepBreaks = getComputedStyle(el).whiteSpace.startsWith("pre");
+    const isCjk = /^zh/i.test(document.documentElement.lang);
     const visual = el.cloneNode(true) as HTMLElement;
     let i = 0;
     const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
@@ -80,23 +81,28 @@
           frag.append(keepBreaks && part.includes("\n") ? document.createElement("br") : " ");
           continue;
         }
-        if (mode === "words") {
-          const w = document.createElement("span");
-          w.className = "split-w";
-          w.style.setProperty("--d", `${(start + i++ * step).toFixed(3)}s`);
-          w.textContent = part;
-          frag.append(w);
-        } else {
-          const word = document.createElement("span");
-          word.className = "split-word";
-          for (const ch of part) {
-            const c = document.createElement("span");
-            c.className = "split-c";
-            c.style.setProperty("--d", `${(start + i++ * step).toFixed(3)}s`);
-            c.textContent = ch;
-            word.append(c);
+        // Chinese has no spaces: split Han characters individually (Latin runs stay whole)
+        // so headings can wrap between characters instead of one long nowrap word.
+        const units = isCjk ? (part.match(/[\u3400-\u9fff\uf900-\ufaff]|[^\u3400-\u9fff\uf900-\ufaff]+/g) ?? [part]) : [part];
+        for (const unit of units) {
+          if (mode === "words") {
+            const w = document.createElement("span");
+            w.className = "split-w";
+            w.style.setProperty("--d", `${(start + i++ * step).toFixed(3)}s`);
+            w.textContent = unit;
+            frag.append(w);
+          } else {
+            const word = document.createElement("span");
+            word.className = "split-word";
+            for (const ch of unit) {
+              const c = document.createElement("span");
+              c.className = "split-c";
+              c.style.setProperty("--d", `${(start + i++ * step).toFixed(3)}s`);
+              c.textContent = ch;
+              word.append(c);
+            }
+            frag.append(word);
           }
-          frag.append(word);
         }
       }
       node.replaceWith(frag);

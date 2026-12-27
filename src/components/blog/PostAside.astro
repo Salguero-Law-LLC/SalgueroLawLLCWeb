@@ -1,5 +1,7 @@
 ---
-import { postPage } from "@/config/pages/blog";
+import { getBlog } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { postPage } = getBlog(getLocale(Astro));
 import { formatDate, type Post } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import AuthorAvatar from "./AuthorAvatar.astro";
@@ -97,7 +99,7 @@ const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-bo
       <div class="flex flex-col gap-0.5">
         <p class="text-base leading-[21px] font-medium text-ink-2">{data.author.name}</p>
         <p class="text-sm leading-[18px] text-body">
-          <time datetime={data.date}>{formatDate(data.date)}</time> · {data.readingTime}
+          <time datetime={data.date}>{formatDate(data.date, data.lang)}</time> · {data.readingTime}
         </p>
       </div>
     </div>

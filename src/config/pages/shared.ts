@@ -1,8 +1,24 @@
 /**
- * Content shared by several pages: the closing call-to-action band
- * (above the footer on every page) and the eyebrow icons.
+ * Non-translated data shared by several pages: icons (SVG path data) and
+ * structural types. All visible text lives in the per-locale folders
+ * (src/config/pages/{es,en,zh}).
  */
-import { siteConfig } from "@/config/site";
+
+/** Small stroke icons on a 14×14 grid (flow diagram nodes). */
+export const flowIcons = {
+  phone:
+    "M2.917 2.042H5.25L6.3 4.667L4.9 5.6C5.584 6.996 6.713 8.125 8.109 8.809L9.042 7.409L11.667 8.459V10.792C11.667 11.024 11.575 11.247 11.411 11.411C11.247 11.575 11.024 11.667 10.792 11.667C8.558 11.416 6.475 10.414 4.885 8.824C3.295 7.234 2.293 5.151 2.042 2.917C2.042 2.685 2.134 2.462 2.298 2.298C2.462 2.134 2.685 2.042 2.917 2.042Z",
+  chat: "M2.333 2.917H11.666V9.334H5.25L2.333 11.667V2.917Z",
+  fax: "M3.5 5.25H10.5C11.144 5.25 11.666 5.772 11.666 6.417V9.917C11.666 10.561 11.144 11.083 10.5 11.083H3.5C2.855 11.083 2.333 10.561 2.333 9.917V6.417C2.333 5.772 2.855 5.25 3.5 5.25ZM4.083 5.25V2.333H9.916V5.25M4.666 8.166H9.333",
+  plusCircle:
+    "M11.666 7C11.666 9.577 9.577 11.666 7 11.666C4.422 11.666 2.333 9.577 2.333 7C2.333 4.422 4.422 2.333 7 2.333C9.577 2.333 11.666 4.422 11.666 7ZM5.25 7H8.75M7 5.25V8.75",
+  calendar:
+    "M3.209 2.917H10.792C11.436 2.917 11.959 3.439 11.959 4.084V10.5C11.959 11.145 11.436 11.667 10.792 11.667H3.209C2.564 11.667 2.042 11.145 2.042 10.5V4.084C2.042 3.439 2.564 2.917 3.209 2.917ZM2.042 5.833H11.959M4.667 1.75V4.083M9.334 1.75V4.083",
+  check: "M2.917 7.292L5.542 9.917L11.084 4.375",
+  chart: "M3.5 1.75H8.167L10.5 4.083V12.25H3.5V1.75ZM8.167 1.75V4.083H10.5M5.25 7H8.75M5.25 9.333H8.75",
+  inbox:
+    "M2.333 7.584L4.083 2.917H9.916L11.666 7.584V11.084H2.333V7.584ZM2.333 7.583H5.25L5.833 8.75H8.166L8.75 7.583H11.666",
+} as const;
 
 /**
  * Icons for the small eyebrow tiles (SVG path data on a 28×28 grid, stroke only).
@@ -14,18 +30,45 @@ export const eyebrowIcons = {
   grid: "M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z",
 } as const;
 
+/** Four squares on the 28×28 eyebrow grid. */
+export const gridIcon =
+  "M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z";
+
+/** Shield + tick on the 28×28 eyebrow grid. */
+export const shieldIcon =
+  "M11.786 13.959l1.64 1.64 2.952-3.116M14 8.055l5.33 2.05v3.69c0 3.116-2.296 5.248-5.33 6.15-3.034-.902-5.33-3.034-5.33-6.15v-3.69L14 8.055Z";
+
 /** Play icon used in "Live Demo" buttons (18×18). */
 export const playIcon = {
   circle: "M9 .625a8.375 8.375 0 1 1 0 16.75A8.375 8.375 0 0 1 9 .625Z",
   triangle: "M12.224 9 7.364 11.806V6.194L12.224 9Z",
 };
 
-export const ctaBand = {
-  eyebrow: { label: "Empecemos", icon: eyebrowIcons.s, tone: "mint" as const },
-  title: "Tu próximo paso internacional,\ncon un plan claro.",
-  description: "Agenda una consulta y revisemos tu situación jurídica, fiscal, corporativa y patrimonial antes de diseñar cualquier estructura.",
-  primary: { label: "Agendar consulta", href: siteConfig.cta.href },
-  secondary: siteConfig.liveDemo,
-  /** Background photo in src/assets/images. */
-  image: "/images/shared/cta-background.png",
-};
+/** Channel icons (48×48 tile, stroke paths on a 48 grid). */
+export const channelIcons = {
+  phone:
+    "M17.75 15h4l2 5-2.5 1.5c1.2 2.5 3.1 4.5 5.5 5.7l1.5-2.4 5 1.7v4c0 1.3-1.1 2.5-2.5 2.5-8.8-.6-15.4-7.2-16-16 0-1.1 1.4-2 3-2Z",
+  text: "M15 18c0-1.7 1.3-3 3-3h12c1.7 0 3 1.3 3 3v8c0 1.7-1.3 3-3 3h-8l-4 4v-4c-1.7 0-3-1.3-3-3v-8Z",
+  web: "M33 24C33 28.9705 28.9705 33 24 33C19.0294 33 15 28.9705 15 24C15 19.0294 19.0294 15 24 15C28.9705 15 33 19.0294 33 24ZM15 24H33M24 15C26.4 17.7 27.6 20.85 27.6 24C27.6 27.15 26.4 30.3 24 33C21.6 30.3 20.4 27.15 20.4 24C20.4 20.85 21.6 17.7 24 15Z",
+  fax: "M19 21v-6h10v6m-10 8h-3c-.6 0-1-.4-1-1v-6c0-.6.4-1 1-1h16c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1h-3m-10-3h10v7H19v-7Z",
+} as const;
+
+/** "Every plan includes" icons on a 48×48 tile (stroke only). */
+export const includedIcons = {
+  document: "M31 20l-6-6h-8v20h14V20Zm-6-6v6h6m-11 6h8m-8 4h6",
+  shield: "M20 24l3 3 5-6m-4-7 9 3.5V23c0 5.5-4 9.5-9 11-5-1.5-9-5.5-9-11v-5.5L24 14Z",
+  sparkle: "M24 14l2 8 8 2-8 2-2 8-2-8-8-2 8-2 2-8Z",
+  wave: "M18 20v8m4-12v16m4-13v10m4-7v4",
+  handoff: "M14 20h14c3.3 0 6 2.7 6 6s-2.7 6-6 6h-6m-4-8-4-4 4-4",
+  chart: "M14 32h20m-17 0v-9m6 9V16m6 16v-7",
+  tag: "M19 19h.1M14 16v7l11 11 9-9-11-11h-7l-2 2Z",
+  cancel: "M20.5 20.5l7 7m0-7-7 7M24 14c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10Z",
+} as const;
+
+/** Value card icons: stroke paths on a 48×48 grid, drawn on a coloured tile. */
+export const valueIcons = {
+  heart: "M24 33c-6-4-10-7.5-10-12 0-3.3 2.5-6 5.5-6 2 0 3.5 1 4.5 2.6 1-1.6 2.5-2.6 4.5-2.6 3 0 5.5 2.7 5.5 6 0 4.5-4 8-10 12Z",
+  people: "M14 33c0-4 3-7 7-7s7 3 7 7m0-17.7c1.8.5 3 2 3 3.7s-1.2 3.2-3 3.7m2 3.6c2.4.9 4 3.4 4 6.7M21 23a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+  shield: "m20 24 3 3 5-6m-4-7 9 3.5V23c0 5.5-4 9.5-9 11-5-1.5-9-5.5-9-11v-5.5l9-3.5Z",
+  chat: "M14 17.5c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3v9c0 1.7-1.3 3-3 3h-9l-5 4v-4c-1.7 0-3-1.3-3-3v-9Z",
+} as const;

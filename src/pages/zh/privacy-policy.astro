@@ -1,0 +1,9 @@
+---
+import { getEntry } from "astro:content";
+import LegalPage from "@/components/legal/LegalPage.astro";
+
+const entry = await getEntry("legal", "zh/privacy");
+if (!entry) throw new Error("Missing src/content/legal/zh/privacy.mdx");
+---
+
+<LegalPage entry={entry} />

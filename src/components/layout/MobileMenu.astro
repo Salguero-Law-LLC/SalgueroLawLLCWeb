@@ -1,7 +1,18 @@
 ---
 import { buttonClasses } from "@/lib/button";
-import { siteConfig } from "@/config/site";
+import { getLocale, type Locale } from "@/i18n/config";
+import { getSite } from "@/i18n/site";
+import { getUi } from "@/i18n/ui";
 import { cn, isActivePath } from "@/lib/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+  alternates?: Partial<Record<Locale, string>>;
+}
+const { alternates } = Astro.props;
+const locale = getLocale(Astro);
+const siteConfig = getSite(locale);
+const ui = getUi(locale);
 
 /**
  * Menu for screens below 1024px, as on the Framer build: the panel drops down from the header,
@@ -21,7 +32,9 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   data-menu-toggle
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Abrir menú"
+  aria-label={ui.openMenu}
+  data-label-open={ui.openMenu}
+  data-label-close={ui.closeMenu}
   class="group relative -mr-1.5 flex size-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-sky-tint lg:hidden"
 >
   <span class={cn(bar, "top-[17px] group-aria-expanded:top-[21px] group-aria-expanded:rotate-45")}></span>
@@ -38,7 +51,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   inert
 >
   <div class="overflow-hidden">
-    <nav aria-label="Móvil" class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6">
+    <nav aria-label={ui.navMobile} class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6">
       <ul class="flex flex-col">
         {
           links.map((link) => (
@@ -57,7 +70,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
             <li>
               <a
                 href={link.href}
-                aria-current={isActivePath(pathname, link.href) && link.href !== "/404" ? "page" : undefined}
+                aria-current={isActivePath(pathname, link.href) ? "page" : undefined}
                 class={item}
               >
                 {link.label}
@@ -69,6 +82,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
       <a href={siteConfig.cta.href} class={buttonClasses({ variant: "dark", size: "md", className: "menu-item mt-5 w-full rounded-[14px]" })}>
         {siteConfig.cta.label}
       </a>
+      <LanguageSwitcher alternates={alternates} variant="inline" class="menu-item mt-4" />
     </nav>
   </div>
 </div>
@@ -125,7 +139,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
       if (next === open) return;
       open = next;
       toggle!.setAttribute("aria-expanded", String(open));
-      toggle!.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      toggle!.setAttribute("aria-label", (open ? toggle!.dataset.labelClose : toggle!.dataset.labelOpen) ?? "");
       panel!.toggleAttribute("data-open", open);
       panel!.inert = !open;
       document.documentElement.classList.toggle("menu-open", open);

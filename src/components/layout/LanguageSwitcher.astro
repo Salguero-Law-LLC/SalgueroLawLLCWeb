@@ -1,0 +1,124 @@
+---
+import Flag from "@/components/ui/Flag.astro";
+import { getLocale, locales, localeMeta, type Locale } from "@/i18n/config";
+import { alternatesForPath } from "@/i18n/routing";
+import { getUi } from "@/i18n/ui";
+
+interface Props {
+  /** Localized paths of the current page in every language. */
+  alternates?: Partial<Record<Locale, string>>;
+  class?: string;
+  /**
+   * "dropdown" = compact flag button that opens a menu (desktop header).
+   * "inline"   = row of flag links (mobile menu).
+   */
+  variant?: "dropdown" | "inline";
+}
+const locale = getLocale(Astro);
+const ui = getUi(locale);
+const { alternates, class: className, variant = "dropdown" } = Astro.props;
+const paths = alternates ?? alternatesForPath(Astro.url.pathname);
+const current = localeMeta[locale];
+const options = locales.map((code) => ({
+  code,
+  meta: localeMeta[code],
+  href: paths[code] ?? (localeMeta[code].path ? `/${localeMeta[code].path}` : "/"),
+}));
+const linkClass =
+  "flex size-9 items-center justify-center rounded-lg border border-transparent transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-sky-tint aria-[current=true]:border-line aria-[current=true]:bg-canvas-2";
+const flagClass = "h-4 w-[22px] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]";
+---
+
+{
+  variant === "inline" ? (
+    <nav aria-label={ui.languageLabel} class={className}>
+      <ul class="flex items-center gap-1">
+        {options.map((o) => (
+          <li>
+            <a
+              href={o.href}
+              hreflang={o.meta.htmlLang}
+              lang={o.meta.htmlLang}
+              aria-label={o.meta.label}
+              title={o.meta.label}
+              aria-current={o.code === locale ? "true" : undefined}
+              class={linkClass}
+            >
+              <Flag locale={o.code} class={flagClass} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ) : (
+    <nav aria-label={ui.languageLabel} class={className}>
+      <div class="relative" data-lang-dropdown>
+        <button
+          type="button"
+          class="flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-2.5 text-nav text-ink transition-colors duration-200 hover:text-brand aria-expanded:text-brand"
+          aria-expanded="false"
+          aria-controls="language-menu"
+          aria-label={`${ui.chooseLanguage}: ${current.label}`}
+          data-lang-toggle
+        >
+          <Flag locale={locale} class={flagClass} />
+          <span class="font-medium">{current.short}</span>
+          <svg class="size-3.5 transition-transform duration-300 ease-out-expo [[aria-expanded=true]>&]:rotate-180" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <path d="M12.63 4.667 7 10.296 1.37 4.667l.83-.829L7 8.645l4.8-4.8.83.822Z" />
+          </svg>
+        </button>
+        <div
+          id="language-menu"
+          data-lang-panel
+          class="invisible absolute top-full right-0 mt-2 w-52 translate-y-2 scale-[0.98] origin-top-right rounded-panel border border-line bg-surface p-2 opacity-0 shadow-lift transition-[opacity,translate,scale,visibility] duration-300 ease-out-expo data-[open]:visible data-[open]:translate-y-0 data-[open]:scale-100 data-[open]:opacity-100"
+        >
+          <ul class="flex flex-col gap-0.5">
+            {options.map((o) => (
+              <li>
+                <a
+                  href={o.href}
+                  hreflang={o.meta.htmlLang}
+                  lang={o.meta.htmlLang}
+                  aria-label={o.meta.label}
+                  aria-current={o.code === locale ? "true" : undefined}
+                  class="flex min-h-11 items-center gap-3 rounded-chip px-3 text-[15px] text-ink transition-colors duration-200 hover:bg-sky-tint aria-[current=true]:font-medium aria-[current=true]:text-brand"
+                >
+                  <Flag locale={o.code} class={flagClass} />
+                  <span>{o.meta.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lang-dropdown]").forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-lang-toggle]");
+    const panel = root.querySelector<HTMLElement>("[data-lang-panel]");
+    if (!toggle || !panel) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.toggleAttribute("data-open", open);
+    };
+    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    document.addEventListener("click", (e) => {
+      if (!root.contains(e.target as Node)) setOpen(false);
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    root.addEventListener("focusout", (e) => {
+      if (!root.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+  });
+</script>

@@ -1,5 +1,7 @@
 ---
-import { blogPage } from "@/config/pages/blog";
+import { getBlog } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { blogPage } = getBlog(getLocale(Astro));
 import { buttonClasses } from "@/lib/button";
 
 /**

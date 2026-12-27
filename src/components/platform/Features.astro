@@ -1,6 +1,8 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { features } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { features } = getServicios(getLocale(Astro));
 import FeatureArt from "./FeatureArt.astro";
 
 /**

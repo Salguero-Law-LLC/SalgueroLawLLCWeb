@@ -3,7 +3,9 @@ import { Image } from "astro:assets";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import { getImage } from "@/lib/images";
 import { isExternal } from "@/lib/utils";
-import { hero } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { hero } = getHome(getLocale(Astro));
 import HeroFlow from "./HeroFlow.astro";
 
 /**

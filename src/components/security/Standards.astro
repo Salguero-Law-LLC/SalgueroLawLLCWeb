@@ -1,6 +1,8 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import { standards } from "@/config/pages/enfoque";
+import { getEnfoque } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { standards } = getEnfoque(getLocale(Astro));
 import SectionIntro from "./SectionIntro.astro";
 
 /** Figma "Standards" (1440×571): heading + five badge cards with a shield mark. */

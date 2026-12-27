@@ -28,6 +28,15 @@ export default defineConfig({
     "/pricing": "/partners",
     "/about": "/nosotros",
     "/book-a-demo": "/consulta",
+    // Legacy template articles from the old Halden theme → blog index.
+    "/blog/what-your-hipaa-baa-should-actually-cover": "/blog",
+    "/blog/the-real-cost-of-a-missed-patient-call": "/blog",
+    "/blog/referral-faxes-read-and-booked": "/blog",
+    "/blog/prescription-refill-calls-handled-safely": "/blog",
+    "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings": "/blog",
+    "/blog/halden-now-speaks-30-languages": "/blog",
+    "/blog/fill-same-day-cancellations-before-lunch": "/blog",
+    "/blog/a-week-behind-a-pediatric-front-desk": "/blog",
   },
   vite: {
     plugins: [tailwindcss()],

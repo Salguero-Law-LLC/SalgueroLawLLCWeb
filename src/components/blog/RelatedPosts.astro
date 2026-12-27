@@ -1,7 +1,9 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
-import { postPage } from "@/config/pages/blog";
+import { getBlog } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { postPage } = getBlog(getLocale(Astro));
 import { buttonClasses } from "@/lib/button";
 import type { Post } from "@/lib/content";
 import PostCard from "./PostCard.astro";

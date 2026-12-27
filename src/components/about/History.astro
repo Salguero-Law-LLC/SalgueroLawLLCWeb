@@ -1,7 +1,9 @@
 ---
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { history } from "@/config/pages/nosotros";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { history } = getNosotros(getLocale(Astro));
 
 /**
  * "Company History" (Figma "History", 1440×976): a dial of ticks above a horizontal

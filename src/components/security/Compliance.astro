@@ -1,6 +1,8 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import { compliance } from "@/config/pages/enfoque";
+import { getEnfoque } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { compliance } = getEnfoque(getLocale(Astro));
 import SectionIntro from "./SectionIntro.astro";
 
 /** Figma "Compliance" (1440×1006): heading + six numbered control cards. */

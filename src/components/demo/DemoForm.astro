@@ -1,5 +1,7 @@
 ---
-import { consultation } from "@/config/pages/consulta";
+import { getConsulta } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { consultation } = getConsulta(getLocale(Astro));
 import { buttonClasses } from "@/lib/button";
 import { cn } from "@/lib/utils";
 

@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
 import type { Post } from "@/lib/content";
+import { postSlug } from "@/lib/content";
+import { postHref } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import PostMeta from "./PostMeta.astro";
 
@@ -43,7 +45,7 @@ const image = {
     <PostMeta post={post} />
     <div class="flex flex-col gap-[7px]">
       <Heading class="text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-pretty text-ink-2 sm:text-2xl">
-        <a href={`/blog/${post.id}`} class="post-card-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+        <a href={postHref(data.lang, postSlug(post))} class="post-card-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
           <span data-split={splitTitle ? "chars" : undefined}>{data.title}</span>
         </a>
       </Heading>

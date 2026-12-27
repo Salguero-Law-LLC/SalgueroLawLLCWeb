@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
-import { notFound } from "@/config/pages/not-found";
+import { getNotFound } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
 import { buttonClasses } from "@/lib/button";
 
-/** 404 – "This page missed its appointment". Text: src/config/pages/not-found.ts */
-const n = notFound;
+/** 404 – "This page missed its appointment". Text: src/config/pages/{es,en,zh}/not-found.ts */
+const n = getNotFound(getLocale(Astro));
 ---
 
 <BaseLayout title={n.seo.title} description={n.seo.description} noindex>

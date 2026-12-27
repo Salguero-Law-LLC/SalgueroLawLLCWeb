@@ -5,8 +5,11 @@ import Container from "@/components/ui/Container.astro";
 import TocSpy from "@/components/mdx/TocSpy.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { meshBackground } from "@/components/demo/mesh";
-import { legalPage } from "@/config/pages/legal";
+import { getLegal } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
 import { formatDate } from "@/lib/content";
+const locale = getLocale(Astro);
+const { legalPage } = getLegal(locale);
 import { legalMdx } from "./index";
 
 interface Props {
@@ -27,7 +30,7 @@ const sections = headings.filter((h) => h.depth === 2);
   <section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
     <h1 class="text-display leading-[1.05] font-medium tracking-[-0.035em] text-ink-2" data-split="chars">{title}</h1>
     <p class="text-[15px] leading-5 font-medium text-body">
-      {legalPage.updatedPrefix} <time datetime={updated}>{formatDate(updated, "long")}</time>
+      {legalPage.updatedPrefix} <time datetime={updated}>{formatDate(updated, locale, "long")}</time>
     </p>
   </section>
 

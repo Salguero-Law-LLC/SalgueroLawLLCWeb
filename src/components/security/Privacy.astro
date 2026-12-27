@@ -1,6 +1,9 @@
 ---
 import { buttonClasses } from "@/lib/button";
-import { privacy, type StatusTone } from "@/config/pages/enfoque";
+import { getEnfoque } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+import type { StatusTone } from "@/config/pages/types";
+const { privacy } = getEnfoque(getLocale(Astro));
 import SectionIntro from "./SectionIntro.astro";
 
 /**

@@ -1,7 +1,9 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { setup } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { setup } = getServicios(getLocale(Astro));
 
 /** Setup: "Live in about two weeks" – three numbered step cards (Figma 1440×691). */
 ---

@@ -1,5 +1,7 @@
 ---
-import { hero } from "@/config/pages/home";
+import { getHome } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { hero } = getHome(getLocale(Astro));
 import SFilled from "@/components/ui/SFilled.astro";
 
 /**

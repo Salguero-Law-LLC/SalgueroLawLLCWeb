@@ -79,8 +79,8 @@
   --color-line-2: var(--line-2);
   --color-navy: var(--navy);
 
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "PingFang SC", "Microsoft YaHei", monospace;
 
   /*
    * Type scale – one token per Figma text style (size / line-height / letter-spacing).
@@ -248,6 +248,25 @@
       transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--delay, 0s);
   }
+}
+
+/*
+ * Simplified Chinese typography: CJK glyphs come from the system font stack above
+ * (Geist has no CJK glyphs). Negative tracking and tight line-heights are tuned for
+ * Latin and make Chinese look cramped, so relax them for zh pages.
+ */
+:lang(zh-CN) body {
+  letter-spacing: 0;
+}
+:lang(zh-CN) :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+:lang(zh-CN) .eyebrow {
+  letter-spacing: 0.06em;
+}
+:lang(zh-CN) :is(p, li) {
+  line-height: 1.75;
 }
 
 /* Above-the-fold fade-up done in CSS (starts on first paint, keeps LCP fast). */

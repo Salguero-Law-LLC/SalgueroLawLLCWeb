@@ -9,6 +9,7 @@
  * Without JavaScript or with "reduce motion" the text is simply shown.
  */
 import type { HTMLTag } from "astro/types";
+import { getLocale } from "@/i18n/config";
 
 export interface SplitPart {
   text: string;
@@ -50,12 +51,18 @@ const st = stagger ?? (mode === "chars" ? 0.03 : 0.025);
 const parts: SplitPart[] = typeof text === "string" ? [{ text }] : text;
 const plain = parts.map((p) => p.text).join(" ").replace(/\s+/g, " ").trim();
 
+const isCjk = getLocale(Astro) === "zh-CN";
+const splitWords = (text: string) => {
+  const trimmed = text.trim();
+  if (!isCjk) return trimmed.split(/\s+/);
+  // Chinese has no spaces: keep Han characters separate so the text can wrap, Latin runs stay whole.
+  return trimmed.match(/[\u3400-\u9fff\uf900-\ufaff]|[^\s\u3400-\u9fff\uf900-\ufaff]+/g) ?? [];
+};
+
 let index = 0;
 const rendered = parts.map((part) => ({
   ...part,
-  words: part.text
-    .trim()
-    .split(/\s+/)
+  words: splitWords(part.text)
     .map((word) => ({
       word,
       chars: mode === "chars" ? [...word].map((ch) => ({ ch, i: index++ })) : [],

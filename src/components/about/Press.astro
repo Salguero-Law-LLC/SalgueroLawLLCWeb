@@ -4,8 +4,12 @@ import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { press } from "@/config/pages/nosotros";
-import { formatDate, getPosts } from "@/lib/content";
+import { getNosotros } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+import { postHref } from "@/i18n/routing";
+import { formatDate, getPosts, postSlug } from "@/lib/content";
+const locale = getLocale(Astro);
+const { press } = getNosotros(locale);
 
 /**
  * "Halden in the news" (Figma "Press", 1440×969): the newest blog posts, three per page,
@@ -14,7 +18,7 @@ import { formatDate, getPosts } from "@/lib/content";
  * out, the new ones rise in one after another and the gold page marker slides to the new number.
  * Hover: the card lifts, the photo zooms and the title turns gold.
  */
-const posts = (await getPosts()).slice(0, press.perPage * press.maxPages);
+const posts = (await getPosts(locale)).slice(0, press.perPage * press.maxPages);
 const pages = Array.from({ length: Math.ceil(posts.length / press.perPage) }, (_, p) => posts.slice(p * press.perPage, (p + 1) * press.perPage));
 const initials = (name: string) =>
   name
@@ -66,7 +70,7 @@ const initials = (name: string) =>
                     <span class="font-medium text-ink">{post.data.author.name}</span>
                     <span class="flex gap-2 whitespace-nowrap">
                       <span aria-hidden="true">·</span>
-                      <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+                      <time datetime={post.data.date}>{formatDate(post.data.date, locale)}</time>
                     </span>
                     <span class="flex gap-2 whitespace-nowrap">
                       <span aria-hidden="true">·</span>
@@ -80,7 +84,7 @@ const initials = (name: string) =>
                     class="press-title mt-4 text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-ink-2 transition-colors duration-300 sm:text-2xl"
                   />
                   <p class="mt-[7px] max-w-[360px] text-base leading-[26px] text-[#4c565f]">{post.data.excerpt}</p>
-                  <a href={`/blog/${post.id}`} class="absolute inset-0 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand" aria-label={post.data.title} />
+                  <a href={postHref(locale, postSlug(post))} class="absolute inset-0 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand" aria-label={post.data.title} />
                 </li>
               ))}
             </ul>

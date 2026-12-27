@@ -1,5 +1,7 @@
 ---
-import { howItWorks } from "@/config/pages/servicios";
+import { getServicios } from "@/config/pages";
+import { getLocale } from "@/i18n/config";
+const { howItWorks } = getServicios(getLocale(Astro));
 import Avatar from "./Avatar.astro";
 import { mockCard, pillTone } from "./mock";
 
